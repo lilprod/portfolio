@@ -28,7 +28,7 @@ export const profile = {
   location: 'Lomé, Togo',
   email: 'kkossigan93@gmail.com',
   cvUrl: '/cv.pdf',
-  siteUrl: 'https://votre-domaine.com',
+  siteUrl: 'https://prodige-kossigan.netlify.app',
   socials: {
     github: 'https://github.com/lilprod',
     linkedin: 'https://www.linkedin.com/in/prodige-kossigan-693505161',
