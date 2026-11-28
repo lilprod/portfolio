@@ -13,7 +13,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? t.theme.toLight : t.theme.toDark}
-      className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-ink hover:text-bg"
+      className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface-2"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

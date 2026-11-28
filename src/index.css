@@ -1,65 +1,61 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
 
 /* Le mode sombre s'active avec la classe .dark sur <html> (script inline de index.html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Direction « Plein midi » : la lumière de Lomé. Voir DESIGN.md.
- * Jour (clair) : blanc, encre quasi noire chaude, orange sourd (ombres, soleil, boutons).
- * Nuit (sombre) : brun-noir profond, encre blanc crème, accent orange abricot.
- * .dusk inverse localement le jeu (section Contact + pied de page : la tombée du jour).
+ * Direction « Topologie » : le site est un système en production. Voir DESIGN.md.
+ * Neutres nets (blanc, gris presque sans teinte, encre précise) + un seul accent : un orange lumineux,
+ * qui est la lumière des requêtes. Jour : blanc. Nuit : quasi-noir à peine chaud.
+ * .inverse inverse localement le jeu (Contact + pied de page).
  * .night impose la nuit quel que soit le thème (visionneuse de captures).
  */
 :root,
-.dark .dusk {
+.dark .inverse {
   --bg: #ffffff;
-  --surface: #fff6ee;
-  --surface-2: #fce6d4;
-  --line: #f0cdb0;
-  --line-strong: #8a6a55;
-  --ink: #1a0f0e;
-  --muted: #5a4538;
-  --accent: #9c4a1a;
-  --signal: #b4551f;
+  --surface: #f6f6f5;
+  --surface-2: #efefed;
+  --line: #e7e7e5;
+  --line-strong: #8d8d8a;
+  --ink: #1c1c1b;
+  --muted: #62625f;
+  --accent: #b4500b;
+  --signal: #1c1c1b;
   --on-signal: #ffffff;
-  --cast: #d9733b;
-  --drop: #1a0f0e;
-  --sun: #ee9a5c;
-  --danger: #9b1c1c;
-  --grain-opacity: 0.04;
+  --glow: #ff9a3d;
+  --glow-deep: #f07a1f;
+  --glow-soft: #ffe3c7;
+  --grid-dot: rgb(28 28 27 / 0.12);
+  --danger: #b42318;
   color-scheme: light;
 }
 
 .dark,
 .night,
-:root:not(.dark) .dusk {
-  --bg: #17100b;
-  --surface: #241810;
-  --surface-2: #302016;
-  --line: #4a3322;
-  --line-strong: #a08060;
-  --ink: #fff4ea;
-  --muted: #d9c0a8;
-  --accent: #f2a066;
-  --signal: #f2a066;
-  --on-signal: #17100b;
-  --cast: #a9521f;
-  --drop: #a9521f;
-  --sun: #b8602e;
-  --danger: #ff9c85;
-  --grain-opacity: 0.07;
+:root:not(.dark) .inverse {
+  --bg: #0b0a09;
+  --surface: #151413;
+  --surface-2: #1d1c1a;
+  --line: #272624;
+  --line-strong: #73716d;
+  --ink: #ededec;
+  --muted: #a3a19d;
+  --accent: #ffad66;
+  --signal: #ededec;
+  --on-signal: #0b0a09;
+  --glow: #ff9a3d;
+  --glow-deep: #e8711c;
+  --glow-soft: #3a2414;
+  --grid-dot: rgb(237 237 236 / 0.1);
+  --danger: #ff8a7a;
   color-scheme: dark;
 }
 
-/* Direction de l'ombre : posée en JS selon l'heure à Lomé (src/lib/sun.ts) ; défaut = milieu d'après-midi */
-:root {
-  --cast-x: -0.6;
-  --cast-y: 0.8;
-}
-
 @theme inline {
-  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -71,9 +67,9 @@
   --color-accent: var(--accent);
   --color-signal: var(--signal);
   --color-on-signal: var(--on-signal);
-  --color-cast: var(--cast);
-  --color-drop: var(--drop);
-  --color-sun: var(--sun);
+  --color-glow: var(--glow);
+  --color-glow-deep: var(--glow-deep);
+  --color-glow-soft: var(--glow-soft);
   --color-danger: var(--danger);
 }
 
@@ -92,26 +88,16 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-optical-sizing: auto;
     font-size: 1.0625rem;
     line-height: 1.6;
+    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
-  .dusk {
+  .inverse {
     background: var(--bg);
     color: var(--ink);
-  }
-  /* Grain : texture statique, comme un aplat imprimé */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.06 0 0 0 0 0.05 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   :focus-visible {
     outline: 2px solid var(--ink);
@@ -119,88 +105,85 @@
     border-radius: 4px;
   }
   ::selection {
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--glow);
+    color: #1c1c1b;
   }
 }
 
 @layer components {
-  /* Display : Bricolage au plus serré et au plus gras ; le nom devient une affiche */
+  /* Display : Geist au plus serré ; le nom est une pièce d'ingénierie, net et dense */
   .type-display {
-    font-weight: 800;
-    font-stretch: 75%;
-    line-height: 0.8;
-    letter-spacing: -0.018em;
+    font-weight: 640;
+    line-height: 0.86;
+    letter-spacing: -0.065em;
   }
   .type-h1 {
-    font-weight: 780;
-    font-stretch: 78%;
-    line-height: 0.92;
-    letter-spacing: -0.03em;
+    font-weight: 620;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
   }
   .type-h2 {
-    font-weight: 780;
-    font-stretch: 78%;
+    font-weight: 620;
     line-height: 0.9;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.06em;
   }
   .type-h3 {
-    font-weight: 680;
-    font-stretch: 90%;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-weight: 580;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
   .num {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Ombre portée d'un titre : une extrusion latérite dans le sens du soleil de Lomé */
-  .cast-text {
-    --s: 0.011em;
-    text-shadow:
-      calc(var(--cast-x) * var(--s)) calc(var(--cast-y) * var(--s)) 0 var(--cast),
-      calc(var(--cast-x) * var(--s) * 2) calc(var(--cast-y) * var(--s) * 2) 0 var(--cast),
-      calc(var(--cast-x) * var(--s) * 3) calc(var(--cast-y) * var(--s) * 3) 0 var(--cast),
-      calc(var(--cast-x) * var(--s) * 4) calc(var(--cast-y) * var(--s) * 4) 0 var(--cast),
-      calc(var(--cast-x) * var(--s) * 5) calc(var(--cast-y) * var(--s) * 5) 0 var(--cast),
-      calc(var(--cast-x) * var(--s) * 6) calc(var(--cast-y) * var(--s) * 6) 0 var(--cast);
+  /* Trame de points : le plan de travail d'un schéma d'architecture */
+  .dot-grid {
+    background-image: radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  /* Trame sur une planche de projet (quelle que soit sa couleur) */
+  .dot-grid-board {
+    background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.14) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  .dot-grid-board-dark {
+    background-image: radial-gradient(circle at 1px 1px, rgb(28 28 27 / 0.12) 1px, transparent 0);
+    background-size: 22px 22px;
   }
 
-  /* Ombre dure d'un objet posé au soleil (panneaux, boutons) */
-  .drop {
-    --d: 6px;
-    box-shadow: calc(var(--cast-x) * var(--d)) calc(var(--cast-y) * var(--d)) 0 var(--drop);
-  }
-
-  /* Claustra : le bloc ajouré des façades de Lomé, en trame de fond */
-  .claustra {
-    background-image:
-      radial-gradient(circle at 50% 50%, transparent 0.62rem, color-mix(in srgb, var(--ink) 9%, transparent) 0.66rem, transparent 0.7rem),
-      linear-gradient(to right, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px);
-    background-size: 2rem 2rem;
-  }
-
-  /* Trame de claustra sur une planche de projet (quelle que soit sa couleur) */
-  .claustra-board {
-    background-image:
-      radial-gradient(circle at 50% 50%, transparent 1.15rem, rgb(255 255 255 / 0.1) 1.2rem, rgb(255 255 255 / 0.1) 1.3rem, transparent 1.35rem),
-      linear-gradient(to right, rgb(255 255 255 / 0.08) 2px, transparent 2px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 2px, transparent 2px);
-    background-size: 3rem 3rem;
+  /* Halo : la lumière orange, jamais un aplat. Dégradé radial d'une seule teinte, statique. */
+  .halo {
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 34%, transparent), color-mix(in srgb, var(--glow) 10%, transparent) 55%, transparent);
   }
 
   /* Lien souligné qui se trace au survol */
   .link-ink {
     background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 2px;
+    background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
     transition: background-size 0.25s ease;
   }
   .link-ink:hover,
   .link-ink:focus-visible {
-    background-size: 100% 2px;
+    background-size: 100% 1px;
+  }
+
+  /* Touche de clavier (⌘K, Échap) */
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.375rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--muted);
   }
 }
 
@@ -245,4 +228,97 @@
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* ——— Topologie du hero ——— */
+.edge-boot {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: edge-draw 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) var(--delay, 0ms) forwards;
+}
+@keyframes edge-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.topo-boot > * {
+  animation: node-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--boot, 80ms);
+}
+.topo-boot > :nth-child(2) {
+  animation-delay: calc(var(--boot, 80ms) + 70ms);
+}
+.topo-boot > :nth-child(3) {
+  animation-delay: calc(var(--boot, 80ms) + 140ms);
+}
+.topo-boot > :nth-child(4) {
+  animation-delay: calc(var(--boot, 80ms) + 210ms);
+}
+@keyframes node-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.topo-node:hover {
+  border-color: var(--line-strong);
+}
+.topo-node[data-hit] {
+  border-color: var(--glow-deep);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--glow) 20%, transparent),
+    0 0 28px color-mix(in srgb, var(--glow) 38%, transparent);
+}
+.topo-node[data-hit] .topo-dot {
+  background: var(--glow);
+}
+.log-line:first-child {
+  animation: log-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ——— Architecture d'une carte : le paquet parcourt le bus au survol ——— */
+.group:hover .arch-packet,
+.group:focus-within .arch-packet {
+  animation: arch-run 1.1s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+@keyframes arch-run {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(100% - 7px));
+  }
+}
+.arch-packet-y {
+  animation: arch-run-y 3.2s cubic-bezier(0.5, 0, 0.3, 1) 0.6s infinite both;
+}
+@keyframes arch-run-y {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(calc(100% - 7px));
+  }
+}
+.arch-packet-loop {
+  animation: arch-run 1.6s cubic-bezier(0.5, 0, 0.3, 1) 0.4s infinite both;
 }

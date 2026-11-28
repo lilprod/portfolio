@@ -50,8 +50,8 @@ export function Shot({ src, alt, eager = false, className = '', onOrientation, f
   const shape = frame ?? orientation
   const framing =
     shape === 'portrait'
-      ? 'rounded-[1.4rem] border-[5px] sm:border-[7px]'
-      : 'rounded-[0.6rem] border-[3px] border-t-[12px] sm:border-t-[16px]'
+      ? 'rounded-[1.4rem] border-[5px] sm:border-[6px]'
+      : 'rounded-[0.625rem] border-[1px] border-t-[10px] sm:border-t-[14px]'
 
   return (
     <img
@@ -61,7 +61,7 @@ export function Shot({ src, alt, eager = false, className = '', onOrientation, f
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onLoad={(e) => detect(e.currentTarget)}
-      className={`block border-[#1a0f0e] bg-[#1a0f0e] shadow-[0_24px_48px_-20px_rgba(26,15,14,0.55)] transition-opacity duration-500 ${framing} ${
+      className={`block border-[#1c1c1b] bg-[#1c1c1b] shadow-[0_1px_0_rgb(255_255_255/0.06)_inset,0_30px_60px_-24px_rgb(12_12_11/0.55),0_12px_24px_-12px_rgb(12_12_11/0.3)] transition-opacity duration-500 ${framing} ${
         orientation === 'unknown' ? 'opacity-0' : 'opacity-100'
       } ${className}`}
     />
@@ -71,13 +71,13 @@ export function Shot({ src, alt, eager = false, className = '', onOrientation, f
 type Variant = 'card' | 'wide' | 'hero'
 
 /**
- * La planche d'un projet : aplat de catégorie et trame de claustra,
+ * La planche d'un projet : aplat de catégorie, trame de points et lumière zénithale,
  * avec la capture principale (et, en grand format, une capture mobile qui la chevauche).
  * Sans capture réelle : la couverture générée.
  */
 export function ProjectVisual({ project, variant = 'card', eager = false }: { project: Project; variant?: Variant; eager?: boolean }) {
   const shots = screenshotsOf(project)
-  const { bg } = paletteFor(project)
+  const { bg, tone } = paletteFor(project)
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const inView = useInView(ref, { once: true, margin: '200px' })
@@ -125,7 +125,11 @@ export function ProjectVisual({ project, variant = 'card', eager = false }: { pr
 
   return (
     <div ref={ref} className="relative isolate h-full w-full overflow-hidden" style={{ backgroundColor: bg }}>
-      <div aria-hidden="true" className="claustra-board absolute inset-0 -z-10" />
+      <div aria-hidden="true" className={`${tone === 'dark' ? 'dot-grid-board' : 'dot-grid-board-dark'} absolute inset-0 -z-10`} />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgb(255_255_255/0.16),transparent)]"
+      />
       <motion.div
         style={reduce ? undefined : { y: shotY }}
         className={`flex h-full w-full items-start ${phoneShot ? 'justify-start' : 'justify-center'} ${pad}`}

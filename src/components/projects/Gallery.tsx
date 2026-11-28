@@ -33,10 +33,10 @@ export function Gallery({ project, items }: { project: Project; items: MediaItem
                 type="button"
                 onClick={() => setOpen(i)}
                 aria-label={`${t.projects.gallery} : ${l(item.alt)}`}
-                className="group relative isolate block w-full overflow-hidden rounded-[18px] border-2 border-ink text-left"
+                className="group relative isolate block w-full overflow-hidden rounded-2xl border border-line bg-surface text-left"
                 style={{ backgroundColor: bg }}
               >
-                <span aria-hidden="true" className="claustra-board absolute inset-0 -z-10" />
+                <span aria-hidden="true" className="dot-grid absolute inset-0 -z-10" />
                 <span className={`relative block ${portrait ? 'aspect-[4/5]' : 'aspect-[16/11]'} ${lgAspect[lg]}`}>
                   <span className="absolute inset-[5%] flex items-center justify-center">
                     <Shot
@@ -60,7 +60,7 @@ export function Gallery({ project, items }: { project: Project; items: MediaItem
               preload="metadata"
               playsInline
               aria-label={l(item.alt)}
-              className="w-full rounded-[18px] border-2 border-ink"
+              className="w-full rounded-2xl border border-line"
             />
           </li>
         ))}
@@ -163,13 +163,13 @@ function Lightbox({ items, index, onChange }: { items: MediaItem[]; index: numbe
           onClick={(e) => e.target === e.currentTarget && onChange(null)}
         >
           <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-            <p className="num text-sm font-bold">{t.projects.shotCount(index! + 1, n)}</p>
+            <p className="num text-sm font-medium">{t.projects.shotCount(index! + 1, n)}</p>
             <button
               ref={closeRef}
               type="button"
               onClick={() => onChange(null)}
               aria-label={t.projects.close}
-              className="grid size-11 place-items-center rounded-full border-2 border-current hover:bg-ink hover:text-bg"
+              className="grid size-11 place-items-center rounded-full border border-line hover:bg-surface-2"
             >
               <CloseIcon />
             </button>

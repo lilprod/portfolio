@@ -10,7 +10,7 @@ export function LangToggle() {
       onClick={() => setLang(next)}
       aria-label={t.lang.switchTo}
       lang={next}
-      className="grid h-11 min-w-11 place-items-center rounded-full px-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg"
+      className="grid h-11 min-w-11 place-items-center rounded-full px-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-2"
     >
       {next.toUpperCase()}
     </button>

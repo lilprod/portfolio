@@ -2,8 +2,8 @@ import { useI18n } from '../../i18n'
 import type { ProjectStatus } from '../../types'
 
 const dot: Record<ProjectStatus, string> = {
-  live: 'bg-ink ring-[3px] ring-ink/30',
-  'in-progress': 'bg-cast ring-[3px] ring-cast/30',
+  live: 'bg-glow ring-[3px] ring-glow/25',
+  'in-progress': 'bg-glow/70 ring-[3px] ring-glow/15',
   done: 'bg-muted',
 }
 

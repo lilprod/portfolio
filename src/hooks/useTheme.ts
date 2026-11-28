@@ -1,28 +1,33 @@
 import { useCallback, useEffect, useState } from 'react'
 
 type Theme = 'light' | 'dark'
+const EVENT = 'themechange'
 
 // Le script inline de index.html a déjà posé la classe .dark avant le rendu
-function initialTheme(): Theme {
+function current(): Theme {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
+/** Thème partagé : bouton d'en-tête et palette de commandes restent synchronisés */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(initialTheme)
+  const [theme, setTheme] = useState<Theme>(current)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-  }, [theme])
+    const sync = () => setTheme(current())
+    window.addEventListener(EVENT, sync)
+    return () => window.removeEventListener(EVENT, sync)
+  }, [])
 
   const toggle = useCallback(() => {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
+    const next: Theme = current() === 'dark' ? 'light' : 'dark'
+    document.documentElement.classList.toggle('dark', next === 'dark')
     try {
       localStorage.setItem('theme', next) // mémorisé seulement après un choix explicite
     } catch {
       /* ignore */
     }
-  }, [theme])
+    window.dispatchEvent(new Event(EVENT))
+  }, [])
 
   return { theme, toggle }
 }

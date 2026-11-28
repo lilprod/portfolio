@@ -33,7 +33,7 @@ export function Projects() {
       id="projects"
       title={t.projects.title}
       intro={t.projects.intro}
-      aside={<p className="num pb-3 text-lg font-bold">{t.projects.count(visible.length)}</p>}
+      aside={<p className="num pb-3 font-mono text-[0.875rem] text-muted">{t.projects.count(visible.length)}</p>}
     >
       <ProjectFilter categories={categories} counts={counts} active={active} onChange={setActive} />
 

@@ -1,11 +1,12 @@
 import type { Project } from '../../types'
 import { useI18n } from '../../i18n'
-import { hasRealCover, hash, monogram, paletteFor, patternFor } from '../../lib/projectVisual'
+import { flowOf } from '../../lib/architecture'
+import { hasRealCover, hash, paletteFor } from '../../lib/projectVisual'
 
 interface Props {
   project: Project
   className?: string
-  /** Taille du monogramme (fraction de la hauteur) */
+  /** Échelle du schéma */
   scale?: number
   eager?: boolean
   /** Force la couverture générée, même si une vraie image existe */
@@ -14,12 +15,14 @@ interface Props {
 
 const W = 800
 const H = 500
-/** Couches de l'extrusion du monogramme (même principe que le nom du hero) */
-const LAYERS = 22
+const NW = 204
+const NH = 54
+const GAP = 18
 
 /**
- * Couverture d'un projet. Sans capture réelle, on génère une affiche SVG :
- * aplat de catégorie, motif de façade tiré du slug, initiales du titre qui portent leur ombre.
+ * Couverture d'un projet. Sans capture réelle, on dessine son architecture :
+ * les étages client → API → données tirés de sa pile technique, reliés par des bus,
+ * avec un paquet lumineux figé en transit (position tirée du slug).
  */
 export function ProjectCover({ project, className = '', scale = 1, eager = false, generated = false }: Props) {
   const { l } = useI18n()
@@ -36,14 +39,30 @@ export function ProjectCover({ project, className = '', scale = 1, eager = false
     )
   }
 
-  const { bg, fg, cast } = paletteFor(project)
-  const pattern = patternFor(project.slug)
+  const { bg, fg, line, packet, tone } = paletteFor(project)
+  const flow = flowOf(project.stack)
   const h = hash(project.slug)
-  const mono = monogram(project.title)
-  const size = 380 * scale
-  // Ombre vers le bas, à gauche ou à droite selon le slug (deux projets voisins ne se ressemblent pas)
-  const dir = h % 2 === 0 ? 1 : -1
-  const step = size * 0.0055
+  const cols = flow.length
+  const span = Math.min(540, (cols - 1) * 270)
+  const colX = (i: number) => (cols === 1 ? W / 2 : W / 2 - span / 2 + (span / (cols - 1)) * i)
+  const tiers = flow.map((tier, i) => {
+    const items = tier.items.slice(0, 3)
+    const total = items.length * NH + (items.length - 1) * GAP
+    const top = H / 2 - total / 2
+    return { x: colX(i), items: items.map((label, k) => ({ label, y: top + k * (NH + GAP) + NH / 2 })) }
+  })
+  const dot = tone === 'dark' ? 'rgb(255 255 255 / 0.12)' : 'rgb(28 28 27 / 0.12)'
+  const nodeFill = tone === 'dark' ? 'rgb(255 255 255 / 0.04)' : 'rgb(255 255 255 / 0.55)'
+  const id = `c-${project.slug}`
+  // Un paquet par liaison, à une position stable
+  const packets = tiers.slice(0, -1).map((tier, i) => {
+    const next = tiers[i + 1]!
+    const a = tier.items[h % tier.items.length]!
+    const b = next.items[(h >> 3) % next.items.length]!
+    const mid = (tier.x + NW / 2 + next.x - NW / 2) / 2
+    const t = 0.35 + ((h >> (i * 4)) % 30) / 100
+    return { x: mid, y: a.y + (b.y - a.y) * t }
+  })
 
   return (
     <svg
@@ -53,85 +72,72 @@ export function ProjectCover({ project, className = '', scale = 1, eager = false
       aria-label={l(project.cover.alt)}
       className={`block h-full w-full ${className}`}
     >
+      <defs>
+        <pattern id={`${id}-dots`} width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill={dot} />
+        </pattern>
+        <radialGradient id={`${id}-light`} cx="50%" cy="0%" r="80%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity={tone === 'dark' ? 0.08 : 0.3} />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}-glow`}>
+          <stop offset="0%" stopColor={packet} stopOpacity="0.95" />
+          <stop offset="40%" stopColor={packet} stopOpacity="0.3" />
+          <stop offset="100%" stopColor={packet} stopOpacity="0" />
+        </radialGradient>
+      </defs>
       <rect width={W} height={H} fill={bg} />
-      <Pattern kind={pattern} seed={h} fg={fg} />
-      <g
-        style={{
-          fontFamily: 'var(--font-sans)',
-          fontWeight: 800,
-          fontStretch: '75%',
-          fontSize: size,
-          letterSpacing: '-0.03em',
-        }}
-        textAnchor="middle"
-      >
-        {Array.from({ length: LAYERS }, (_, i) => {
-          const k = LAYERS - i
+      <rect width={W} height={H} fill={`url(#${id}-dots)`} />
+      <rect width={W} height={H} fill={`url(#${id}-light)`} />
+      <g transform={`translate(${W / 2} ${H / 2}) scale(${scale}) translate(${-W / 2} ${-H / 2})`}>
+        {/* Bus entre étages */}
+        {tiers.slice(0, -1).map((tier, i) => {
+          const next = tiers[i + 1]!
+          const x1 = tier.x + NW / 2
+          const x2 = next.x - NW / 2
+          const mid = (x1 + x2) / 2
+          const ys = [...tier.items.map((n) => n.y), ...next.items.map((n) => n.y)]
           return (
-            <text key={k} x={W / 2 + dir * k * step * 0.7} y={H / 2 + size * 0.36 + k * step} fill={cast}>
-              {mono}
-            </text>
+            <g key={i} stroke={line} strokeWidth={1.5} fill="none">
+              {tier.items.map((n) => (
+                <path key={`a${n.label}`} d={`M${x1} ${n.y}H${mid}`} />
+              ))}
+              <path d={`M${mid} ${Math.min(...ys)}V${Math.max(...ys)}`} />
+              {next.items.map((n) => (
+                <path key={`b${n.label}`} d={`M${mid} ${n.y}H${x2}`} />
+              ))}
+            </g>
           )
         })}
-        <text x={W / 2} y={H / 2 + size * 0.36} fill={fg}>
-          {mono}
-        </text>
+        {tiers.map((tier) =>
+          tier.items.map((n) => (
+            <g key={`${tier.x}-${n.label}`}>
+              <rect x={tier.x - NW / 2} y={n.y - NH / 2} width={NW} height={NH} rx={10} fill={nodeFill} stroke={line} strokeWidth={1.5} />
+              <circle cx={tier.x - NW / 2 + 18} cy={n.y} r={3.5} fill={fg} />
+              <text
+                x={tier.x - NW / 2 + 34}
+                y={n.y + 6.5}
+                fill={fg}
+                style={{ fontFamily: 'var(--font-mono)', fontSize: 19, letterSpacing: '-0.01em' }}
+              >
+                {n.label.length > 14 ? `${n.label.slice(0, 13)}…` : n.label}
+              </text>
+            </g>
+          )),
+        )}
+        {packets.map((p, i) => (
+          <g key={i} transform={`translate(${p.x} ${p.y})`}>
+            <circle r={26} fill={`url(#${id}-glow)`} />
+            <circle r={4} fill={packet} />
+          </g>
+        ))}
       </g>
+      {/* Pas de schéma possible (pile vide) : le nom du projet suffit */}
+      {cols === 0 && (
+        <text x={W / 2} y={H / 2} textAnchor="middle" fill={fg} style={{ fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: 56 }}>
+          {project.title}
+        </text>
+      )}
     </svg>
   )
-}
-
-function Pattern({ kind, seed, fg }: { kind: string; seed: number; fg: string }) {
-  switch (kind) {
-    case 'claustra': {
-      // Bloc de claustra : cercle inscrit dans un carré, en trame
-      const cells = []
-      for (let y = 0; y < H; y += 64) for (let x = (seed % 64) - 64; x < W; x += 64) cells.push([x, y])
-      return (
-        <g fill="none" stroke={fg} strokeOpacity="0.2" strokeWidth="2">
-          {cells.map(([x, y]) => (
-            <g key={`${x}-${y}`}>
-              <rect x={x} y={y} width="64" height="64" />
-              <circle cx={x + 32} cy={y + 32} r="24" />
-            </g>
-          ))}
-        </g>
-      )
-    }
-    case 'louvers': {
-      // Persiennes : lames horizontales, une bande plus claire tirée du slug
-      const rows = Array.from({ length: Math.ceil(H / 22) }, (_, i) => i * 22)
-      const lit = 4 + (seed % 10)
-      return (
-        <g fill={fg}>
-          {rows.map((y, i) => (
-            <rect key={y} x="0" y={y} width={W} height="9" opacity={i >= lit && i < lit + 4 ? 0.3 : 0.1} />
-          ))}
-        </g>
-      )
-    }
-    case 'diamonds': {
-      // Claustra en losanges
-      const pts = []
-      for (let y = -40; y < H + 40; y += 56) for (let x = -40; x < W + 40; x += 56) pts.push([x + ((y / 56) % 2 ? 28 : 0), y])
-      return (
-        <g fill="none" stroke={fg} strokeOpacity="0.22" strokeWidth="2">
-          {pts.map(([x, y]) => (
-            <path key={`${x}-${y}`} d={`M${x} ${y - 24}L${x + 24} ${y}L${x} ${y + 24}L${x - 24} ${y}Z`} />
-          ))}
-        </g>
-      )
-    }
-    default: {
-      // Lever de soleil : demi-cercles concentriques posés sur l'horizon
-      const cx = 160 + (seed % 480)
-      return (
-        <g fill="none" stroke={fg} strokeWidth="10">
-          {Array.from({ length: 12 }, (_, i) => (
-            <circle key={i} cx={cx} cy={H} r={50 + i * 46} strokeOpacity={0.24 - i * 0.015} />
-          ))}
-        </g>
-      )
-    }
-  }
 }

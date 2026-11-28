@@ -22,8 +22,8 @@ export function ProjectFilter({ categories, counts, active, onChange }: Props) {
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option)}
-            className={`inline-flex h-11 items-center gap-2.5 rounded-full border-2 px-4 text-[0.9375rem] font-bold transition-[background-color,color,transform] duration-200 active:scale-95 ${
-              selected ? 'border-ink bg-ink text-bg' : 'border-ink text-ink hover:bg-surface'
+            className={`inline-flex h-10 items-center gap-2.5 rounded-full border px-4 text-[0.9375rem] font-medium transition-[background-color,color,border-color,transform] duration-200 active:scale-95 ${
+              selected ? 'border-ink bg-ink text-bg' : 'border-line text-ink hover:border-line-strong hover:bg-surface'
             }`}
           >
             {option === 'all' ? t.projects.all : t.categories[option]}

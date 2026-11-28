@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useI18n } from '../../i18n'
 import { Container } from '../ui/Container'
-import { CloseIcon, MenuIcon } from '../ui/icons'
+import { CloseIcon, MenuIcon, SearchIcon } from '../ui/icons'
+import { openPalette } from './CommandPalette'
 import { LangToggle } from './LangToggle'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -70,20 +71,21 @@ export function Header() {
 
   return (
     <header
-      className={`site-header sticky top-0 z-40 border-b-2 bg-bg transition-colors duration-300 ${
-        scrolled || open ? 'border-ink' : 'border-transparent'
+      className={`site-header sticky top-0 z-40 border-b bg-bg transition-colors duration-300 ${
+        scrolled || open ? 'border-line' : 'border-transparent'
       }`}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)} aria-label={t.a11y.home}>
-          {/* Monogramme : un disque (le soleil) qui porte l'ombre du moment */}
+          {/* Monogramme : un nœud du schéma, avec son point de signal */}
           <span
             aria-hidden="true"
-            className="drop grid size-10 place-items-center rounded-full bg-signal text-base font-extrabold tracking-[-0.04em] text-on-signal [--d:3px] [--drop:var(--cast)] [font-stretch:75%] transition-transform duration-300 group-hover:-rotate-12"
+            className="relative grid size-9 place-items-center rounded-[10px] bg-ink text-[0.875rem] font-semibold tracking-[-0.04em] text-bg"
           >
             PK
+            <span className="absolute -right-[3px] -top-[3px] size-2 rounded-full border-2 border-bg bg-glow transition-transform duration-300 group-hover:scale-125" />
           </span>
-          <span className="text-[1.0625rem] font-bold leading-tight [font-stretch:85%]">
+          <span className="text-[1.0625rem] font-semibold leading-tight tracking-[-0.02em]">
             Prodige <span className="hidden min-[360px]:inline">Kossigan</span>
           </span>
         </Link>
@@ -96,15 +98,15 @@ export function Header() {
                 key={link.key}
                 to={{ pathname: '/', hash: link.hash }}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative rounded-full px-4 py-2 text-[0.9375rem] font-semibold transition-colors ${
-                  isActive ? 'text-on-signal' : 'text-ink hover:text-accent'
+                className={`relative rounded-full px-4 py-2 text-[0.9375rem] transition-colors ${
+                  isActive ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-mark"
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-full bg-signal"
+                    className="absolute inset-0 -z-10 rounded-full bg-surface-2"
                     transition={{ type: 'spring', stiffness: 500, damping: 40 }}
                   />
                 )}
@@ -114,7 +116,18 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center">
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label={t.palette.label}
+            aria-keyshortcuts="Control+K Meta+K"
+            className="mr-1 hidden h-9 items-center gap-2.5 rounded-full border border-line pl-3 pr-1.5 text-[0.875rem] text-muted transition-colors hover:border-line-strong hover:text-ink sm:flex"
+          >
+            <SearchIcon className="size-4" />
+            <span className="max-lg:sr-only">{t.palette.open}</span>
+            <span className="kbd h-6 rounded-full px-2">⌘K</span>
+          </button>
           <LangToggle />
           <ThemeToggle />
           <button
@@ -148,12 +161,12 @@ export function Header() {
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * i, duration: 0.25 }}
-                  className="border-b-2 border-ink"
+                  className="border-b border-line"
                 >
                   <Link
                     to={{ pathname: '/', hash: link.hash }}
                     onClick={() => setOpen(false)}
-                    className="type-h2 cast-text block py-5 text-[3.25rem] text-ink"
+                    className="type-h2 block py-5 text-[3.25rem] text-ink"
                   >
                     {t.nav[link.key]}
                   </Link>

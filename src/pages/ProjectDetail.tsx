@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { coverTransitionName } from '../components/projects/ProjectCard'
+import { Architecture } from '../components/projects/Architecture'
 import { Gallery } from '../components/projects/Gallery'
 import { ProjectVisual } from '../components/projects/Shot'
 import { StatusMark } from '../components/projects/StatusMark'
@@ -47,7 +48,7 @@ export default function ProjectDetail() {
         <Link
           to={{ pathname: '/', hash: '#projects' }}
           viewTransition
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink px-4 text-[0.9375rem] font-bold text-ink transition-colors hover:bg-ink hover:text-bg"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-[0.9375rem] font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface"
         >
           <ArrowLeftIcon className="size-[18px] transition-transform group-hover:-translate-x-0.5" />
           {t.projects.back}
@@ -55,12 +56,12 @@ export default function ProjectDetail() {
 
         <header className="mt-6 grid gap-10 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-8">
-            <h1 className="type-h1 cast-text text-balance text-[clamp(2.75rem,9.5vw,7.5rem)]">{project.title}</h1>
-            <p className="mt-7 max-w-[52ch] text-pretty text-[1.1875rem] leading-relaxed sm:text-[1.375rem]">
+            <h1 className="type-h1 text-balance text-[clamp(2.75rem,8.5vw,7rem)]">{project.title}</h1>
+            <p className="mt-7 max-w-[52ch] text-pretty text-[1.1875rem] leading-relaxed text-muted sm:text-[1.375rem]">
               {l(project.summary)}
             </p>
           </div>
-          <dl className="grid grid-cols-2 gap-x-6 border-t-2 border-ink text-[0.9375rem] lg:col-span-4 lg:grid-cols-1">
+          <dl className="grid grid-cols-2 gap-x-6 border-t border-line text-[0.9375rem] lg:col-span-4 lg:grid-cols-1">
             <Fact label={t.projects.category} value={t.categories[project.category]} />
             <Fact label={t.projects.year} value={<span className="num">{project.year}</span>} />
             {project.status && <Fact label={t.projects.statusLabel} value={<StatusMark status={project.status} />} />}
@@ -80,13 +81,10 @@ export default function ProjectDetail() {
 
       <Container className="mt-10 sm:mt-14">
         <div className="relative isolate">
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 translate-x-[calc(var(--cast-x)*12px)] translate-y-[calc(var(--cast-y)*12px)] rounded-[22px] bg-drop"
-          />
+          <span aria-hidden="true" className="halo absolute inset-x-[6%] -bottom-[10%] top-[30%] -z-10 opacity-60" />
           <div
             style={{ viewTransitionName: coverTransitionName(project.slug) }}
-            className={`overflow-hidden rounded-[22px] border-2 border-ink ${
+            className={`overflow-hidden rounded-[22px] border border-line ${
               shots.length > 0 ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[16/10] sm:aspect-[21/9]'
             }`}
           >
@@ -100,9 +98,9 @@ export default function ProjectDetail() {
           <h2 className="sr-only">{t.projects.metrics}</h2>
           <dl className={`grid grid-cols-2 gap-x-6 gap-y-8 ${project.metrics.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
             {project.metrics.map((m) => (
-              <div key={m.label.en} className="flex flex-col-reverse border-t-2 border-ink pt-4">
+              <div key={m.label.en} className="flex flex-col-reverse border-t border-line pt-4">
                 <dt className="mt-2 text-[0.9375rem] leading-snug text-muted">{l(m.label)}</dt>
-                <dd className="type-h2 cast-text num text-[clamp(3rem,9vw,5.5rem)]">{m.value}</dd>
+                <dd className="type-h2 num text-[clamp(3rem,9vw,5.5rem)]">{m.value}</dd>
               </div>
             ))}
           </dl>
@@ -116,7 +114,7 @@ export default function ProjectDetail() {
               <section
                 key={item.id}
                 aria-labelledby={`d-${item.id}`}
-                className="grid gap-3 border-t-2 border-ink py-8 sm:grid-cols-[11rem_1fr] sm:gap-8 lg:py-10"
+                className="grid gap-3 border-t border-line py-8 sm:grid-cols-[11rem_1fr] sm:gap-8 lg:py-10"
               >
                 <h2 id={`d-${item.id}`} className="type-h3 text-[1.5rem]">
                   {item.label}
@@ -126,13 +124,13 @@ export default function ProjectDetail() {
             ))}
 
             {project.highlights && project.highlights.length > 0 && (
-              <section aria-labelledby="d-highlights" className="grid gap-3 border-t-2 border-ink py-8 sm:grid-cols-[11rem_1fr] sm:gap-8 lg:py-10">
+              <section aria-labelledby="d-highlights" className="grid gap-3 border-t border-line py-8 sm:grid-cols-[11rem_1fr] sm:gap-8 lg:py-10">
                 <h2 id="d-highlights" className="type-h3 text-[1.5rem]">
                   {t.projects.highlights}
                 </h2>
                 <ul className="max-w-[62ch] space-y-3">
                   {project.highlights.map((h, i) => (
-                    <li key={i} className="relative pl-6 leading-relaxed before:absolute before:left-0 before:top-[0.75em] before:size-2.5 before:-translate-y-1/2 before:rounded-full before:bg-cast">
+                    <li key={i} className="relative pl-6 leading-relaxed before:absolute before:left-0 before:top-[0.75em] before:size-[7px] before:-translate-y-1/2 before:rounded-full before:bg-glow">
                       {l(h)}
                     </li>
                   ))}
@@ -143,15 +141,12 @@ export default function ProjectDetail() {
 
           <aside className="lg:col-span-4">
             <div className="space-y-8 lg:sticky lg:top-24">
-              <div className="drop rounded-[18px] border-2 border-ink bg-surface p-5 sm:p-6">
-                <h2 className="type-h3 text-[1.375rem]">{t.projects.stack}</h2>
-                <ul className="mt-4 grid grid-cols-2 gap-x-6 border-t-2 border-ink lg:grid-cols-1">
-                  {project.stack.map((tech) => (
-                    <li key={tech} className="border-b border-line-strong/40 py-2.5 text-[0.9375rem] font-semibold last:border-b-0">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+              <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+                <h2 className="type-h3 text-[1.375rem]">{t.arch.title}</h2>
+                <p className="sr-only">
+                  {t.projects.stack} : {project.stack.join(', ')}
+                </p>
+                <Architecture stack={project.stack} vertical className="mt-5 border-t border-line pt-5" />
               </div>
 
               {(github || demo) && (
@@ -185,7 +180,7 @@ export default function ProjectDetail() {
       {gallery.length > 0 && (
         <Container className="mt-20 sm:mt-28">
           <section aria-labelledby="media-title">
-            <h2 id="media-title" className="type-h2 cast-text text-[clamp(2.75rem,8vw,5.5rem)]">
+            <h2 id="media-title" className="type-h2 text-[clamp(2.75rem,8vw,5.5rem)]">
               {t.projects.media}
             </h2>
             <div className="mt-10 sm:mt-12">
@@ -200,10 +195,10 @@ export default function ProjectDetail() {
           <Link
             to={`/projects/${next.slug}`}
             viewTransition
-            className="group grid overflow-hidden rounded-[22px] border-2 border-ink bg-ink text-bg sm:grid-cols-[1fr_44%]"
+            className="inverse group grid overflow-hidden rounded-[22px] border border-line sm:grid-cols-[1fr_44%]"
           >
             <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-14">
-              <p className="font-bold">{t.projects.next}</p>
+              <p className="text-muted">{t.projects.next}</p>
               <p className="type-h1 mt-3 text-balance text-[clamp(2rem,5.5vw,4.25rem)] transition-transform duration-500 group-hover:translate-x-2">
                 {next.title}
               </p>
@@ -222,9 +217,9 @@ export default function ProjectDetail() {
 
 function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex flex-col gap-0.5 border-b border-line-strong/40 py-3 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
+    <div className="flex flex-col gap-0.5 border-b border-line py-3 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className="font-bold">{value}</dd>
+      <dd className="font-medium">{value}</dd>
     </div>
   )
 }

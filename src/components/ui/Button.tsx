@@ -16,13 +16,13 @@ type Props = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>
 
 const base =
-  'group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-base font-bold [font-stretch:92%] transition-[background-color,color,border-color,transform] duration-200 disabled:cursor-not-allowed disabled:opacity-60'
+  'group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[0.9875rem] font-medium tracking-[-0.01em] transition-[background-color,color,border-color,box-shadow,transform] duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60'
 
-// Le bouton principal est un objet posé au soleil : ombre dure, il s'enfonce dans son ombre au clic
+// Un seul bouton plein par vue : encre pleine, comme un bouton Vercel ; l'orange reste la lumière, pas la peinture
 const variants: Record<Variant, string> = {
   solid:
-    'drop [--drop:var(--cast)] border-2 border-signal bg-signal text-on-signal hover:-translate-y-0.5 active:translate-x-[calc(var(--cast-x)*4px)] active:translate-y-[calc(var(--cast-y)*4px)]',
-  outline: 'border-2 border-ink text-ink hover:bg-ink hover:text-bg',
+    'bg-signal text-on-signal hover:bg-[color-mix(in_srgb,var(--signal)_84%,var(--bg))] hover:shadow-[0_0_0_4px_color-mix(in_srgb,var(--glow)_22%,transparent)]',
+  outline: 'border border-line bg-bg text-ink hover:border-line-strong hover:bg-surface',
   ghost: 'px-0 text-ink hover:text-accent',
 }
 

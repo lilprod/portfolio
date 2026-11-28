@@ -96,3 +96,9 @@ export const LockIcon = ({ className = '' }: { className?: string }) => (
     <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
   </Svg>
 )
+export const SearchIcon = ({ className = '' }: { className?: string }) => (
+  <Svg className={className}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </Svg>
+)

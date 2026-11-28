@@ -2,19 +2,16 @@ import type { Category, Project } from '../types'
 
 /**
  * Palettes des « planches » de projet (fond des captures ou couverture générée).
- * Elles restent identiques dans les deux thèmes, comme une affiche imprimée.
+ * Neutres nets + orange lumineux ; identiques dans les deux thèmes, comme un objet posé sur la page.
+ * `line` trace les connecteurs de la couverture générée, `tone` choisit la trame de points.
  */
-export const coverPalettes: Record<Category, { bg: string; fg: string; cast: string }> = {
-  erp: { bg: '#1a0f0e', fg: '#f2a066', cast: '#d9733b' },
-  web: { bg: '#d9733b', fg: '#fff6ee', cast: '#6e3010' },
-  api: { bg: '#7a3a16', fg: '#fce6d4', cast: '#3d1a08' },
-  mobile: { bg: '#fce6d4', fg: '#1a0f0e', cast: '#d9733b' },
-  ai: { bg: '#ee9a5c', fg: '#1a0f0e', cast: '#b4551f' },
+export const coverPalettes: Record<Category, { bg: string; fg: string; line: string; packet: string; tone: 'dark' | 'light' }> = {
+  erp: { bg: '#1c1c1b', fg: '#ffad66', line: '#5c5a57', packet: '#ff9a3d', tone: 'dark' },
+  web: { bg: '#ececea', fg: '#1c1c1b', line: '#b4b3af', packet: '#f07a1f', tone: 'light' },
+  api: { bg: '#2a2826', fg: '#ffad66', line: '#6b6864', packet: '#ff9a3d', tone: 'dark' },
+  mobile: { bg: '#ffe9d4', fg: '#1c1c1b', line: '#e0a575', packet: '#f07a1f', tone: 'light' },
+  ai: { bg: '#ffd2a6', fg: '#1c1c1b', line: '#d9792c', packet: '#ffffff', tone: 'light' },
 }
-
-/** Motifs inspirés des façades de Lomé : claustras, persiennes, losanges, lever de soleil */
-export type Pattern = 'claustra' | 'louvers' | 'diamonds' | 'sunrise'
-const patterns: Pattern[] = ['claustra', 'louvers', 'diamonds', 'sunrise']
 
 /** Hachage FNV-1a : stable, pour que chaque slug garde son motif */
 export function hash(input: string): number {
@@ -24,20 +21,6 @@ export function hash(input: string): number {
     h = Math.imul(h, 0x01000193)
   }
   return h >>> 0
-}
-
-export function patternFor(slug: string): Pattern {
-  return patterns[hash(slug) % patterns.length]
-}
-
-/** Initiales du titre : deux premiers mots porteurs (« HIS CHU Campus+ » → HC) */
-export function monogram(title: string): string {
-  const words = title
-    .split(/[\s—–\-:,/]+/)
-    .map((w) => w.replace(/[^\p{L}\p{N}]/gu, ''))
-    .filter((w) => w.length > 1 && !/^(de|des|du|la|le|les|et|of|the|and|for|vers|avec)$/i.test(w))
-  const letters = words.slice(0, 2).map((w) => w[0]!.toUpperCase())
-  return letters.join('') || title.slice(0, 2).toUpperCase()
 }
 
 export function paletteFor(project: Project) {
