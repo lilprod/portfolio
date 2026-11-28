@@ -6,9 +6,9 @@ import { useI18n } from '../../i18n'
 import { Button } from '../ui/Button'
 import { Section } from '../ui/Section'
 
-/** Un mot qui s'encre quand la lecture l'atteint */
+/** Un mot qui sort de l'ombre quand la lecture l'atteint */
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.16, 1])
+  const opacity = useTransform(progress, range, [0.14, 1])
   return (
     <>
       <motion.span style={{ opacity }}>{children}</motion.span>{' '}
@@ -18,7 +18,7 @@ function Word({ children, progress, range }: { children: string; progress: Motio
 
 /**
  * Moment épinglé : la phrase d'introduction reste à l'écran
- * et s'encre mot à mot au fil du défilement, comme une ligne qu'on écrit.
+ * et la lumière la parcourt mot à mot au fil du défilement.
  */
 function PinnedStatement({ text }: { text: string }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -26,7 +26,7 @@ function PinnedStatement({ text }: { text: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 30%', 'end 75%'] })
   const words = text.split(' ')
   const cls =
-    'max-w-[34ch] text-pretty text-[clamp(1.625rem,5.2vw,3.25rem)] font-semibold leading-[1.15] tracking-[-0.01em] [font-stretch:80%]'
+    'max-w-[30ch] text-pretty text-[clamp(1.875rem,6vw,4rem)] font-bold leading-[1.06] tracking-[-0.025em] [font-stretch:82%]'
 
   if (reduce) return <p className={cls}>{text}</p>
 
@@ -68,22 +68,24 @@ export function About() {
               {t.about.cv}
             </Button>
             <p className="text-muted">
-              {t.about.based} <span className="font-semibold text-ink">{profile.location}</span>
+              {t.about.based} <span className="font-bold text-ink">{profile.location}</span>
             </p>
           </div>
         </div>
 
-        {/* Compétences : présentées comme un plan de comptes, en texte courant */}
+        {/* Compétences : en texte courant, regroupées par domaine */}
         <div className="lg:col-span-5">
-          <h3 className="type-h3 text-[1.3125rem]">{t.about.skills}</h3>
-          <dl className="mt-4 border-t border-line">
+          <div className="drop rounded-[14px] border-2 border-ink bg-surface p-5 sm:p-7">
+          <h3 className="type-h3 text-[1.5rem]">{t.about.skills}</h3>
+          <dl className="mt-4 border-t-2 border-ink">
             {skillGroups.map((group) => (
-              <div key={group.label.fr} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                <dt className="text-sm font-semibold text-ink">{l(group.label)}</dt>
+              <div key={group.label.fr} className="grid gap-1 border-b border-line-strong/40 py-4 last:border-b-0 last:pb-0 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
+                <dt className="font-bold text-ink [font-stretch:90%]">{l(group.label)}</dt>
                 <dd className="text-[0.9375rem] leading-relaxed text-muted">{group.items.join(', ')}</dd>
               </div>
             ))}
           </dl>
+          </div>
         </div>
       </div>
     </Section>

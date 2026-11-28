@@ -40,7 +40,13 @@ export const projects: Project[] = [
       { value: '31', label: L('modules serveur', 'server modules') },
     ],
     stack: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Turborepo'],
-    cover: cover('Aperçu de la plateforme hôtelière', 'Hotel platform preview'),
+    cover: { src: '/projects/saas-gestion-hoteliere/01-planification-chambres.webp', alt: L('Planning des chambres sur 31 jours avec réservations colorées par statut', '31-day room planning grid with reservations colored by status') },
+    media: [
+      { type: 'image', src: '/projects/saas-gestion-hoteliere/03-portail-mobile.webp', alt: L('Accueil du portail client en version mobile', 'Guest portal homepage on mobile') },
+      { type: 'image', src: '/projects/saas-gestion-hoteliere/02-portail-accueil.webp', alt: L('Page d’accueil publique de l’hôtel : hébergements, spa, restaurant et activités', 'Public hotel homepage: rooms, spa, restaurant and activities') },
+      { type: 'image', src: '/projects/saas-gestion-hoteliere/04-administration-tableau-de-bord.webp', alt: L('Tableau de bord super administrateur : revenus, établissements et encaissements', 'Super admin dashboard: revenue, establishments and payments') },
+      { type: 'image', src: '/projects/saas-gestion-hoteliere/05-roles-matrice.webp', alt: L('Matrice des rôles et permissions par module, actions sensibles signalées', 'Role and permission matrix per module, sensitive actions flagged') },
+    ],
     links: { github: 'https://github.com/lilprod/hotel-management' },
   },
   {
@@ -78,7 +84,14 @@ export const projects: Project[] = [
       { value: '4', label: L('applications et packages testés', 'tested workspaces') },
     ],
     stack: ['TypeScript', 'NestJS', 'PostgreSQL', 'Prisma', 'Expo', 'React Native', 'React', 'Zod'],
-    cover: cover('Aperçu de l’application Streetwear', 'Streetwear app preview'),
+    cover: { src: '/projects/streetwear-africain-ecommerce/01-admin-tableau-de-bord.webp', alt: L('Tableau de bord du back-office : commandes, chiffre d’affaires et motifs les plus vendus', 'Back-office dashboard: orders, revenue and best-selling patterns') },
+    media: [
+      { type: 'image', src: '/projects/streetwear-africain-ecommerce/06-admin-mobile-dashboard.webp', alt: L('Tableau de bord du back-office sur mobile', 'Back-office dashboard on mobile') },
+      { type: 'image', src: '/projects/streetwear-africain-ecommerce/02-admin-commandes.webp', alt: L('Commandes avec statuts, modes de réception et paiements T-Money/Flooz', 'Orders with statuses, fulfilment modes and T-Money/Flooz payments') },
+      { type: 'image', src: '/projects/streetwear-africain-ecommerce/03-admin-production.webp', alt: L('File de production : commandes à affecter et fichiers HD', 'Production queue: orders to assign and HD print files') },
+      { type: 'image', src: '/projects/streetwear-africain-ecommerce/04-admin-livraisons.webp', alt: L('Courses du jour et affectation des livreurs à Lomé', 'Daily delivery runs and courier assignment in Lomé') },
+      { type: 'image', src: '/projects/streetwear-africain-ecommerce/05-admin-stock.webp', alt: L('Matrice de stock par couleur et taille avec seuils d’alerte', 'Stock matrix by colour and size with alert thresholds') },
+    ],
     links: { github: 'https://github.com/lilprod/streetwear_app' },
   },
   {
@@ -115,7 +128,14 @@ export const projects: Project[] = [
       { value: '6', label: L('jobs de CI', 'CI jobs') },
     ],
     stack: ['TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Redis', 'React', 'Playwright', 'Docker'],
-    cover: cover('Aperçu de la gestion de restaurant', 'Restaurant management preview'),
+    cover: { src: '/projects/gestion-restaurant/01-ecran-cuisine-temps-reel.webp', alt: L('Écran cuisine en temps réel avec les tickets par table', 'Real-time kitchen display with order tickets per table') },
+    media: [
+      { type: 'image', src: '/projects/gestion-restaurant/05-cuisine-mobile.webp', alt: L('Écran cuisine sur mobile', 'Kitchen display on mobile') },
+      { type: 'image', src: '/projects/gestion-restaurant/02-tableau-de-bord-sombre.webp', alt: L('Tableau de bord : encaissements, commandes et plats les plus vendus', 'Dashboard: takings, orders and best-selling dishes') },
+      { type: 'image', src: '/projects/gestion-restaurant/03-commandes-en-cours.webp', alt: L('Commandes en cours avec statuts de préparation et de paiement', 'Live orders with preparation and payment statuses') },
+      { type: 'image', src: '/projects/gestion-restaurant/04-rapports-ventes.webp', alt: L('Rapports de ventes par jour, moyen de paiement et catégorie', 'Sales reports by day, payment method and category') },
+      { type: 'image', src: '/projects/gestion-restaurant/06-tableau-de-bord-mobile.webp', alt: L('Tableau de bord sur mobile', 'Dashboard on mobile') },
+    ],
     links: { github: 'https://github.com/lilprod/restaurant' },
   },
   {
@@ -152,7 +172,12 @@ export const projects: Project[] = [
       { value: '32', label: L('migrations de base de données', 'database migrations') },
     ],
     stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Turborepo', 'Zod', 'Vitest', 'Playwright', 'Docker'],
-    cover: cover('Aperçu de RH Manager', 'RH Manager preview'),
+    cover: { src: '/projects/saas-rh/02-planning-equipes-sombre.webp', alt: L('Planning des équipes en mode sombre, horaires par salarié sur deux semaines', 'Dark-mode team schedule with per-employee shifts over two weeks') },
+    media: [
+      { type: 'image', src: '/projects/saas-rh/03-pointage-mobile.webp', alt: L('Pointage d’arrivée sur mobile avec l’heure enregistrée par le serveur', 'Mobile clock-in showing the server-recorded time') },
+      { type: 'image', src: '/projects/saas-rh/01-accueil-rh.webp', alt: L('Accueil RH : effectif, recrutements, évaluations et demandes en attente', 'HR home: headcount, recruitment, evaluations and pending requests') },
+      { type: 'image', src: '/projects/saas-rh/04-organigramme.webp', alt: L('Organigramme interactif avec départements et responsables', 'Interactive org chart with departments and managers') },
+    ],
     links: {},
     confidential: true,
   },
@@ -190,7 +215,13 @@ export const projects: Project[] = [
       { value: '4', label: L('rôles aux droits distincts', 'roles with distinct permissions') },
     ],
     stack: ['React', 'TypeScript', 'Vite', 'PWA', 'Laravel', 'Sanctum', 'MySQL', 'PHPUnit'],
-    cover: cover('Aperçu de la caisse Pagnes de Lomé', 'Pagnes de Lomé checkout preview'),
+    cover: { src: '/projects/gestion-boutique-pagnes/01-caisse-tablette-sombre.webp', alt: L('Caisse tactile : catalogue de pagnes par coloris et panier en cours', 'Touch checkout: wax-print catalogue by colourway with the cart in progress') },
+    media: [
+      { type: 'image', src: '/projects/gestion-boutique-pagnes/02-tableau-de-bord-sombre.webp', alt: L('Tableau de bord : ventes du jour, marge, alertes de stock et meilleurs pagnes', 'Dashboard: daily sales, margin, stock alerts and top-selling fabrics') },
+      { type: 'image', src: '/projects/gestion-boutique-pagnes/03-stock-pagnes-coloris.webp', alt: L('Stock par pagne et coloris, en yards, avec prix, marge et statut', 'Stock by fabric and colourway in yards with price, margin and status') },
+      { type: 'image', src: '/projects/gestion-boutique-pagnes/04-historique-des-ventes.webp', alt: L('Historique des ventes avec vendeur, client, moyen de paiement et statut', 'Sales history with seller, customer, payment method and status') },
+      { type: 'image', src: '/projects/gestion-boutique-pagnes/05-rapports-boutique.webp', alt: L('Rapports : chiffre d’affaires, marge et répartition par moyen de paiement', 'Reports: revenue, margin and breakdown by payment method') },
+    ],
     links: { github: 'https://github.com/lilprod/boutique' },
   },
   {
@@ -306,7 +337,10 @@ export const projects: Project[] = [
       { value: '35', label: L('contrôleurs NestJS', 'NestJS controllers') },
     ],
     stack: ['NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'React', 'Vite', 'Tailwind CSS', 'Zod'],
-    cover: cover('Aperçu de la gestion d’école', 'School management preview'),
+    cover: { src: '/projects/gestion-ecole/02-tableau-de-bord-ecole.webp', alt: L('Tableau de bord de l’école : effectifs, taux de présence, factures', 'School dashboard: headcount, attendance rate, invoices') },
+    media: [
+      { type: 'image', src: '/projects/gestion-ecole/01-liste-des-eleves.webp', alt: L('Liste des élèves avec classe, numéro et actions', 'Student list with class, ID number and actions') },
+    ],
     links: { github: 'https://github.com/lilprod/school_manager' },
   },
   {

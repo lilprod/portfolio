@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "5.2.8",
+    "@fontsource-variable/bricolage-grotesque": "5.2.10",
     "@hookform/resolvers": "^3.9.0",
     "framer-motion": "^12.0.0",
     "react": "^19.0.0",

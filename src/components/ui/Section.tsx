@@ -8,43 +8,42 @@ interface Props {
   intro?: string
   /** Contenu à droite du titre (compteur, filtre…) */
   aside?: ReactNode
+  /** Jeu de couleurs inversé (la tombée du jour) */
+  invert?: boolean
+  className?: string
   children: ReactNode
 }
 
-/** Section : grand titre condensé, puis un filet qui se trace au défilement (comme un total souligné) */
-export function Section({ id, title, intro, aside, children }: Props) {
+/** Section : très grand titre qui porte son ombre et se resserre en arrivant à l'écran */
+export function Section({ id, title, intro, aside, invert = false, className = '', children }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 95%', 'start 45%'] })
-  // Le titre arrive large et léger, puis se resserre à sa taille en approchant du haut
-  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ['start end', 'start 50%'] })
-  const scale = useTransform(enter, [0, 1], [1.22, 1])
-  const x = useTransform(enter, [0, 1], ['6%', '0%'])
-  const opacity = useTransform(enter, [0, 0.7], [0.15, 1])
+  const { scrollYProgress: enter } = useScroll({ target: ref, offset: ['start end', 'start 45%'] })
+  const scale = useTransform(enter, [0, 1], [1.28, 1])
+  const x = useTransform(enter, [0, 1], ['8%', '0%'])
+  const opacity = useTransform(enter, [0, 0.6], [0, 1])
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="overflow-x-clip py-24 sm:py-32 lg:py-36">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`overflow-x-clip py-24 sm:py-28 lg:py-32 ${invert ? 'dusk' : ''} ${className}`}
+    >
       <Container>
-        <div ref={ref} className="relative pb-6 sm:pb-8">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <div ref={ref} className="relative">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <motion.h2
               id={`${id}-title`}
               style={reduce ? undefined : { scale, x, opacity }}
-              className="type-h2 origin-bottom-left text-[clamp(2.75rem,8vw,5.5rem)] will-change-transform"
+              className="type-h2 cast-text origin-bottom-left text-[clamp(3.5rem,15vw,10rem)] will-change-transform"
             >
               {title}
             </motion.h2>
             {aside}
           </div>
-          {intro && <p className="mt-5 max-w-[58ch] text-lg text-muted">{intro}</p>}
-          <span aria-hidden="true" className="absolute bottom-0 left-0 h-px w-full bg-line" />
-          <motion.span
-            aria-hidden="true"
-            style={reduce ? undefined : { scaleX: scrollYProgress }}
-            className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-accent"
-          />
+          {intro && <p className="mt-6 max-w-[58ch] text-lg text-muted sm:text-xl">{intro}</p>}
         </div>
-        <div className="mt-10 sm:mt-14">{children}</div>
+        <div className="mt-12 sm:mt-16">{children}</div>
       </Container>
     </section>
   )

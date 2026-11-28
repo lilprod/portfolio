@@ -1,131 +1,153 @@
-# Direction artistique : « Le Grand Livre »
+# Direction artistique : « Plein midi »
 
-Ce portfolio est celui d’un ingénieur logiciel qui est aussi consultant Sage X3 Finance.
-Son quotidien, c’est de faire **tomber juste** : une écriture comptable où le débit égale le crédit,
-une intégration où le système tiers et l’ERP disent la même chose. La direction visuelle part de là.
+Le portfolio d’un ingénieur logiciel qui vit et travaille à Lomé. Plutôt qu’une métaphore de métier,
+on part d’une chose que seul ce site peut montrer : **la lumière de Lomé, à l’heure exacte de la visite**.
 
-- **Le grand livre** comme structure : réglures horizontales, colonnes, totaux, chiffres tabulaires.
-  La page se lit comme un journal bien tenu, pas comme un template de SaaS.
-- **L’encre indigo** comme matière : l’encre des registres et l’indigo teint, très présent en Afrique de l’Ouest.
-  C’est le fond du mode sombre (thème principal) et l’encre du mode clair.
-- **Le souci (marigold)** comme seul accent : la couleur du surligneur sur un listing, utilisée
-  pour ce qui doit attirer l’œil (action principale, état « équilibré », progression).
+- **Le nom porte une ombre réelle.** Dans le hero, « Prodige Kossigan » est composé en très grand et projette
+  une ombre latérite extrudée. Sa direction et sa longueur sont calculées à partir de la position du soleil
+  au-dessus de Lomé, maintenant (`src/lib/sun.ts`) : le matin elle part vers la droite, le soir vers la gauche,
+  à midi elle est courte, la nuit un « réverbère » prend le relais. Une phrase le dit en clair
+  (« Il est 13 h 50 à Lomé. Le soleil y est à 48° au-dessus de l’horizon… »), avec un petit cadran.
+- **La souris devient le soleil.** Sur ordinateur, le disque solaire suit le pointeur et l’ombre pivote et s’allonge
+  à l’opposé. C’est le moment dont on se souvient.
+- **Tout le site obéit au même soleil.** La direction de l’ombre est posée en variables CSS (`--cast-x`, `--cast-y`) :
+  titres, cartes, boutons, panneaux projettent leur ombre dans le même sens. Un recruteur qui revient à 9 h ou
+  à 17 h ne voit pas exactement le même site.
+- **La journée se lit au défilement** : le soleil se couche quand on quitte le hero (l’ombre s’allonge),
+  la lumière parcourt la phrase d’introduction mot à mot, et la page se termine à la tombée du jour :
+  la section Contact et le pied de page passent en couleurs inversées, un soleil latérite descend derrière le nom.
 
-Le moment mémorable du chargement : dans le hero, une **écriture de journal** s’inscrit ligne par ligne
-(« besoin » au débit, « livré » au crédit) et l’écart descend jusqu’à 0,00, puis la ligne se marque
-« Équilibré ». Ensuite, c’est le défilement qui raconte (voir « Mouvement ») : profondeur, titres qui se resserrent,
-phrase épinglée qui s’encre, transition partagée vers chaque projet.
+Clin d’œil à l’Afrique de l’Ouest sans folklore : les trois couleurs sont celles du paysage (soleil, palmier,
+latérite des pistes), qui sont aussi celles du drapeau togolais, mais jamais disposées en bandes ;
+les couvertures générées reprennent les **claustras** et **persiennes** des façades modernistes de Lomé
+plutôt que des motifs de pagne.
 
 ## Ce qui a été écarté (et pourquoi)
 
-| Réflexe générique | Choix retenu |
-| --- | --- |
-| Fond quasi noir + accent vert acide | Fond indigo profond (#0E1030), une vraie couleur, accent souci chaud |
-| Crème + serif + terracotta | Une seule famille grotesque (Archivo) jouée sur sa **largeur** |
-| Grille de cartes arrondies identiques, ombre grise | Grille asymétrique : projet phare en double largeur, couvertures générées, aucune ombre |
-| Étiquettes en capitales espacées au-dessus des titres | Titres de section en condensé gras, sans surtitre ; compteurs seulement quand ils informent |
-| Pastilles autour de chaque techno | Technologies en texte courant séparé par des virgules ; seuls les filtres sont des contrôles |
-| Flou « glass » sur l’en-tête | En-tête opaque, filet inférieur qui apparaît au défilement |
-| Fondu-montée générique sur chaque section | Des effets liés au défilement qui ont un sens comptable (écrire, reporter, totaliser), jamais le même partout |
+| Rejeté | Raison | Choix retenu |
+| --- | --- | --- |
+| « Le Grand Livre » (fond indigo #0E1030, souci, réglures comptables) | Refusé par le propriétaire : l’indigo n’accroche pas, la métaphore comptable enferme dans Sage X3 | Plus aucune réglure, colonne débit/crédit ni total ; seule la plomberie (routes, transitions, formulaire) est conservée |
+| Fond indigo, marine ou violet ; dégradés violets | Interdit par le brief, déjà vu | Jaune mangue franc le jour, vert palmier profond la nuit |
+| Quasi-noir + vert acide | Cliché « dev portfolio » | Le vert est une couleur de fond profonde, l’accent est chaud |
+| Crème + serif + terracotta | Cliché éditorial généré | Une grotesque expressive (Bricolage), fond jaune saturé ; la latérite ne sert qu’aux ombres |
+| Verre dépoli, flou | Illisible, générique | Aplats opaques, bordures de 2 px, ombres dures |
+| Grille de cartes identiques à ombre grise floue | Kit SaaS | Ombre dure orientée par le soleil, carte phare pleine largeur avec capture écran + mobile |
+| Surtitres en capitales espacées, numérotation 01/02/03 | Tics de page générée | Titres énormes sans surtitre ; seuls les années du parcours sont des chiffres (c’est une séquence) |
+| Fondu-montée sur chaque section | Bruit | Un seul moment orchestré (l’ombre qui pousse au chargement) puis des effets liés au défilement, tous différents |
 
-## Palette (tokens CSS dans `src/index.css`)
+## Palette (tokens dans `src/index.css`)
 
-| Token | Sombre (défaut) | Clair | Usage |
+Deux jeux : **jour** (thème clair) et **nuit** (thème sombre). `.dusk` inverse localement le jeu
+(Contact + pied de page) ; `.night` impose la nuit (visionneuse de captures).
+
+| Token | Jour | Nuit | Rôle |
 | --- | --- | --- | --- |
-| `--bg` | `#0E1030` encre indigo | `#F5F5FA` papier froid | fond de page |
-| `--surface` | `#161A42` | `#FFFFFF` | panneaux, champs |
-| `--surface-2` | `#1E2356` | `#ECECF6` | survol, couvertures en relief |
-| `--line` | `#2B3170` | `#DADAEA` | réglures, séparateurs (décoratifs) |
-| `--line-strong` | `#6A71B8` | `#8487B3` | bordures de champs, contrôles (≥ 3:1) |
-| `--ink` | `#F1EEF9` | `#15173D` | texte principal |
-| `--muted` | `#AEB0D3` | `#4D5079` | texte secondaire |
-| `--accent` | `#FFB547` | `#8F5200` | texte/trait d’accent (le souci foncé en clair pour le contraste) |
-| `--signal` | `#FFB547` | `#FFB547` | fonds d’accent (bouton principal, sélection) |
-| `--on-signal` | `#14122B` | `#14122B` | texte sur `--signal` |
-| `--danger` | `#FF8F7A` | `#B42318` | erreurs de formulaire |
+| `--bg` | `#FFC93C` jaune mangue | `#0B2219` vert palmier | fond de page |
+| `--surface` | `#FFF3CC` | `#113024` | cartes, panneaux, champs |
+| `--surface-2` | `#FFE28A` | `#173D2F` | survol discret |
+| `--line` | `#D9A02A` | `#24503F` | séparateurs décoratifs |
+| `--line-strong` | `#6B5416` | `#5E8B77` | bordures de champs (≥ 3:1) |
+| `--ink` | `#10291E` | `#FFF0CF` | texte, bordures 2 px, contours |
+| `--muted` | `#4A3F12` | `#B5C7B0` | texte secondaire |
+| `--accent` | `#8F2A0B` latérite foncée | `#FFC93C` | liens d’accent (e-mail, code, démo) |
+| `--signal` / `--on-signal` | `#10291E` / `#FFC93C` | `#FFC93C` / `#0B2219` | bouton principal, filtre actif, navigation active |
+| `--cast` | `#D9481F` | `#C8461F` | **ombres portées** (décor uniquement, jamais du texte) |
+| `--drop` | `#10291E` | `#C8461F` | ombre dure sous les cartes et panneaux |
+| `--sun` | `#FFE79A` | `#163D2E` (la lune) | disque du hero, 404 |
+| `--danger` | `#9B1C1C` | `#FF9C85` | erreurs de formulaire |
 
-Contrastes vérifiés (WCAG AA) :
-texte principal 16,2:1 (sombre) / 15,8:1 (clair) ; secondaire 8,8:1 / 7,1:1 ;
-accent texte 10,5:1 / 5,7:1 ; texte sur bouton souci 10,4:1 ; bordures de champs ≥ 3,2:1.
+Contrastes vérifiés (WCAG 2.x) :
 
-### Couvertures de projets générées
+| Paire | Jour | Nuit |
+| --- | --- | --- |
+| `ink` sur `bg` | 10,1:1 | 14,8:1 |
+| `ink` sur `surface` | 14,0:1 | 12,7:1 |
+| `muted` sur `bg` | 6,8:1 | 9,4:1 |
+| `muted` sur `surface` | 9,4:1 | 8,0:1 |
+| `accent` sur `bg` | 5,5:1 | 10,9:1 |
+| `accent` sur `surface` | 7,6:1 | 9,3:1 |
+| `on-signal` sur `signal` | 10,1:1 | 10,9:1 |
+| `line-strong` sur `bg` (UI) | 4,7:1 | 4,3:1 |
+| `danger` sur `surface` | 7,4:1 | 7,0:1 |
 
-Aucune capture n’est disponible : chaque projet reçoit une couverture SVG générée (`ProjectCover`).
-- **Teinte** selon la catégorie (ERP indigo/souci, Web sarcelle, API prune, Mobile terre, IA bleu nuit),
-  ou `project.accent` s’il est renseigné.
-- **Motif** choisi par hachage du slug : réglure de grand livre, tissage en bandes (clin d’œil au pagne),
-  arcs concentriques, trame de points. Deux projets de même catégorie ne se ressemblent donc pas.
-- **Monogramme** : initiales du titre en Archivo très condensé, en grand, comme une lettrine.
-- Les couvertures gardent leur propre palette sombre dans les deux thèmes (comme un objet imprimé).
-- Dès qu’une vraie image remplace `placeholder.svg`, elle est affichée à la place.
+`--cast` (2,8:1 sur le jaune) n’est jamais utilisé pour du texte : seulement pour les extrusions, le trait de
+progression et les puces. Le nom du pied de page passe en grand corps (≥ 3:1) sur le soleil latérite.
+
+### Planches de projet
+
+Chaque projet a une « planche » de couleur fixe (identique dans les deux thèmes, comme une affiche) :
+ERP vert palmier, Web latérite, Mobile hibiscus `#F2728C`, API lagune `#0F5E5A`, IA mangue.
+- **Avec captures réelles** (`cover.src`, `media[]` de type image) : la capture est posée sur la planche,
+  cadrée selon ses proportions détectées au chargement : **écran** (bord supérieur épais façon barre de fenêtre,
+  sans faux boutons) ou **téléphone** (≥ 1,6:1, coins arrondis). Sur la carte phare et la page projet,
+  une capture mobile de la galerie vient chevaucher la capture principale, en parallaxe.
+  Chargement différé (`loading="lazy"`), fondu à l’apparition, `alt` localisé.
+- **Sans capture** : couverture SVG générée : aplat, motif de façade tiré du slug (claustra, persiennes,
+  losanges, lever de soleil), initiales du titre avec leur propre ombre extrudée.
 
 ## Typographie
 
-Une seule famille : **Archivo Variable** (poids 100–900, largeur 62–125 %). Le contraste vient de la largeur :
+Une seule famille, **Bricolage Grotesque Variable** (`@fontsource-variable/bricolage-grotesque@5.2.10`,
+axes graisse 200–800, chasse 75–100 %, taille optique 12–96). Elle a de la personnalité en grand
+(contreformes serrées, pièges à encre à la taille optique 96) et reste calme en texte courant (taille optique 12–14).
+Le contraste vient de la chasse et de la graisse, pas d’une seconde famille.
 
 | Rôle | Réglage | Taille |
 | --- | --- | --- |
-| Display (nom du hero) | 800, largeur 68 %, interlignage 0,86, approche −0,02em | `clamp(4rem, 21vw, 13rem)` |
-| H1 page projet | 750, largeur 72 % | `clamp(2.6rem, 8vw, 6rem)` |
-| H2 section | 750, largeur 75 % | `clamp(2.25rem, 6vw, 4.5rem)` |
-| H3 | 650, largeur 90 % | 1.3125rem (21 px) |
-| Corps | 400, largeur 100 % | 1.0625rem (17 px), interlignage 1,6 |
-| Chapeau | 400, largeur 100 % | 1.3125–1.5rem |
-| Petit | 500 | 0.875rem (14 px) |
-| Chiffres | `font-variant-numeric: tabular-nums` partout où l’on aligne (années, compteurs, écart) |
+| Display (nom du hero) | 800, chasse 75 %, interlignage 0,8, approche −0,018em | `clamp(4.25rem, 29vw, 19rem)`, `min(19vw, 32svh)` dès 1024 px |
+| Titre de section (H2) | 780, chasse 78 %, ombre extrudée | `clamp(3.5rem, 15vw, 10rem)` |
+| H1 page projet | 780, chasse 78 % | `clamp(2.75rem, 9.5vw, 7.5rem)` |
+| Phrase épinglée | 700, chasse 82 % | `clamp(1.875rem, 6vw, 4rem)` |
+| H3 | 680, chasse 90 % | 23–44 px selon le contexte |
+| Corps | 400 | 17 px, interlignage 1,6, ≤ 62 caractères |
+| Petit | 400–700 | 14–15 px |
+| Chiffres | `tabular-nums` (années, métriques, heure) | — |
 
-Échelle inspirée de Bringhurst : 14 · 17 · 21 · 24 · 36 · 48 · 72 px, puis le display fluide.
-Longueur de ligne ≤ 65 caractères pour le corps.
+## Grille, espacements, formes
 
-## Grille et espacements
+- Conteneur `max-width: 90rem` ; gouttières **16 px** (mobile), 24 px dès 640 px, 40 px dès 1024 px.
+- Grille 12 colonnes dès 1024 px ; galerie projet en 6 colonnes (paysage 4 + portrait 2, ou 3 + 3).
+- Rythme en multiples de 4/8 px ; sections 96 → 128 px de marge verticale.
+- Rayons : 10 px (champs, captures écran), 18–22 px (cartes, planches, panneaux), plein (boutons, filtres, logo).
+- Profondeur : **pas d’ombre floue**. Une seule ombre dure, orientée par le soleil (`.drop`, calque `bg-drop`),
+  sauf sous les captures (ombre douce verte, pour les détacher de la planche).
+- Bordures : 2 px `--ink` pour tout ce qui est un objet (cartes, panneaux, boutons secondaires).
 
-- Conteneur : `max-width: 90rem` (1440 px), gouttières **16 px** sur mobile, 24 px dès 640 px, 40 px dès 1024 px.
-- Grille 12 colonnes au-delà de 1024 px. Les titres de section occupent une colonne de « libellé »
-  à gauche (3/12), le contenu les 9/12 restants : comme le libellé d’un compte en marge du grand livre.
-- Rythme vertical en multiples de 8 px ; sections : 96 px (mobile) → 160 px (desktop).
-- Rayons : 2 px pour les surfaces (registres), 999 px uniquement pour les contrôles de filtre.
+## Composants
 
-## Mouvement : immersion maîtrisée
+- **Bouton principal** : pilule pleine `signal`, ombre dure latérite ; il « s’enfonce dans son ombre » au clic.
+- **Bouton secondaire** : pilule contour 2 px `ink`, se remplit au survol.
+- **Filtres** : pilules contour, actif plein `ink` ; `aria-pressed`, compteur.
+- **Navigation** : pastille pleine qui glisse vers la section active (`layoutId`), `aria-current`.
+- **Carte projet** : objet posé au soleil ; son ombre reste au sol pendant que la carte se soulève au survol
+  (seul `translate` bouge). Lien étiré, liens Code/Démo au-dessus.
+- **Galerie** : planches cliquables → visionneuse plein écran (`role="dialog"`, Échap, flèches, focus rendu).
+- **Icônes** : un seul jeu, trait 1,75 px, `currentColor`.
 
-Principe : **le défilement raconte**. Chaque effet traduit une idée du grand livre (écrire, reporter,
-totaliser) et n’anime que `transform` et `opacity` (aucune propriété qui déclenche une mise en page).
+## Mouvement
 
-1. **Hero plein écran, en profondeur** (`min-height: 100svh`) : trois plans qui défilent à des vitesses
-   différentes : grande grille de colonnes (lente), réglure de grand livre (plus rapide), nom au premier plan.
-   Une **lueur indigo** suit le curseur (disque flou déplacé en `transform`, amorti par un ressort ; souris uniquement).
-2. **Moment orchestré au chargement** : les lignes du nom montent l’une après l’autre derrière un masque,
-   puis l’écriture de journal se remplit (crédit après crédit) et l’écart descend jusqu’à 0 → « Équilibré ».
-3. **Défilement narratif** :
-   - les deux lignes du nom s’écartent (gauche / droite) et s’estompent en quittant le hero ;
-   - chaque **titre de section arrive large et pâle puis se resserre** à sa taille (`scale` 1,22 → 1) ;
-   - le **filet sous chaque titre se trace** comme un total qu’on souligne ;
-   - **moment épinglé** (À propos) : la phrase d’introduction reste à l’écran (`position: sticky`)
-     et **s’encre mot à mot** au fil de la lecture ;
-   - la **frise du parcours** se remplit, les années restent épinglées à gauche sur grand écran.
-4. **Indicateur « Total lu »** : filet d’accent sous l’en-tête (progression de lecture) et, sur grand écran,
-   un petit total doublement souligné (convention comptable) en bas à droite.
-5. **Cartes projets** : inclinaison 3D légère (≤ 4°, 1,5° pour la carte phare) qui suit la souris + lueur
-   souci sous le pointeur + léger zoom de la couverture.
-6. **Transition partagée carte → page projet** : API native View Transitions (`<Link viewTransition>`
-   de React Router, routeur « data »). La couverture de la carte se transforme en bandeau de la page
-   détail (même `view-transition-name`), le reste fait un fondu-glissé ; l’en-tête ne bouge pas.
-   La page détail est préchargée pendant un temps mort pour que la capture soit immédiate.
-   Navigateurs sans l’API : fondu Framer Motion classique.
-7. **Réponse aux actions** : réarrangement animé des filtres, menu mobile plein écran, marque active
-   dans la navigation (suivi de section).
+Principe : **un seul soleil**. Tout ce qui bouge raconte la course du soleil ; seules `transform` et `opacity` sont animées.
+
+1. **Chargement** (le seul moment orchestré) : les deux lignes du nom montent, puis l’ombre pousse depuis zéro
+   jusqu’à sa longueur réelle (ressort), puis le texte et le cadran apparaissent.
+2. **Pointeur** (souris uniquement) : le disque suit le curseur (ressort lent), l’ombre pivote à l’opposé et
+   s’allonge avec la distance. En quittant le hero, elle revient à l’heure de Lomé.
+3. **Défilement** : le soleil se couche (disque qui descend, ombre ×2,6), les lignes du nom s’écartent ;
+   les titres de section arrivent grands et se resserrent ; la phrase d’introduction s’éclaire mot à mot
+   (épinglée) ; la frise du parcours se trace en latérite ; les captures glissent dans leur planche (parallaxe) ;
+   le soleil latérite se couche derrière « Kossigan » dans le pied de page ; trait de progression sous l’en-tête.
+4. **Transitions de page** : View Transitions natives (`<Link viewTransition>`) ; la planche de la carte
+   devient la grande planche de la page projet (même `view-transition-name`).
+5. **Réponses aux actions** : réarrangement animé des filtres, menu mobile plein écran, visionneuse.
 
 ### `prefers-reduced-motion: reduce`
-- `MotionConfig reducedMotion="user"` neutralise les transformations Framer Motion.
-- Tous les effets liés au défilement et au pointeur sont **débranchés** via `useReducedMotion`
-  (parallaxe, écartement du nom, titres, encrage mot à mot qui devient un paragraphe normal sans épinglage,
-  frise, inclinaison, lueurs, filet de progression).
-- L’écriture du journal s’affiche directement équilibrée.
-- Les pseudo-éléments `::view-transition-*` n’ont plus d’animation ; transitions et animations CSS à ~0 ms ;
-  `scroll-behavior: auto`.
-- Le grain reste (texture statique, pas une animation).
+Tout est débranché : pas de ressort, de pointeur, de parallaxe ni de défilement narratif ; l’ombre du nom est
+dessinée d’emblée à l’heure de Lomé (elle reste juste et informative, mais immobile) ; la phrase d’introduction
+est un paragraphe normal ; pas de trait de progression ; transitions de page sans animation ;
+`MotionConfig reducedMotion="user"` neutralise le reste ; transitions CSS à ~0 ms.
 
 ## Accessibilité et qualité
 
-- Focus visible (2 px souci, décalé), lien d’évitement, `aria-pressed` sur les filtres, `aria-current` sur la navigation.
-- Le panneau d’écriture est décoratif pour les lecteurs d’écran (`aria-hidden`) : son contenu reprend la bio.
-- Aucune barre de défilement horizontale de 320 à 1920 px.
+- Le nom du hero est lu une fois (`sr-only`), les couches d’ombre sont `aria-hidden`.
+- Focus visible 2 px `ink` décalé de 3 px ; lien d’évitement ; cibles ≥ 44 px.
+- Aucun défilement horizontal de 320 à 1920 px (vérifié à 320, 390, 768, 1440, 1920).

@@ -22,14 +22,12 @@ export function ProjectFilter({ categories, counts, active, onChange }: Props) {
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option)}
-            className={`inline-flex h-11 items-center gap-2.5 rounded-full border px-4 text-[0.9375rem] font-medium transition-colors ${
-              selected
-                ? 'border-signal bg-signal text-on-signal'
-                : 'border-line-strong text-ink hover:border-accent hover:text-accent'
+            className={`inline-flex h-11 items-center gap-2.5 rounded-full border-2 px-4 text-[0.9375rem] font-bold transition-[background-color,color,transform] duration-200 active:scale-95 ${
+              selected ? 'border-ink bg-ink text-bg' : 'border-ink text-ink hover:bg-surface'
             }`}
           >
             {option === 'all' ? t.projects.all : t.categories[option]}
-            <span className={`num text-sm ${selected ? 'text-on-signal/70' : 'text-muted'}`}>{counts[option]}</span>
+            <span className={`num text-sm ${selected ? 'opacity-75' : 'text-muted'}`}>{counts[option]}</span>
           </button>
         )
       })}

@@ -6,16 +6,10 @@ export const fr = {
   hero: {
     work: 'Voir mes projets',
     contact: 'Me contacter',
-    balanced: 'Équilibré',
-    journal: 'Journal des réalisations',
-    debit: 'Besoin',
-    credit: 'Livré',
-    gap: 'Écart',
-    rows: [
-      { need: 'Règlements saisis à la main dans l’ERP', done: 'Service web d’import vers Sage X3' },
-      { need: 'Parcours patients sur papier', done: 'Système d’information hospitalier .NET 8' },
-      { need: 'Facturation fragile de milliers d’abonnés', done: 'Scripts de facturation fiabilisés' },
-    ],
+    clock: (time: string, elevation: number) =>
+      `Il est ${time} à Lomé. Le soleil y est à ${elevation}° au-dessus de l’horizon : l’ombre de ce nom tombe comme dehors, en ce moment.`,
+    night: (time: string) => `Il est ${time} à Lomé et le soleil est couché : ce soir, l’ombre vient des réverbères.`,
+    hint: 'Déplacez la souris : le soleil vous suit.',
   },
   about: { title: 'À propos', skills: 'Compétences', cv: 'Télécharger mon CV', based: 'Basé à' },
   projects: {
@@ -44,6 +38,11 @@ export const fr = {
     year: 'Année',
     statusLabel: 'État',
     links: 'Liens',
+    gallery: 'Agrandir la capture',
+    close: 'Fermer',
+    prev: 'Capture précédente',
+    next2: 'Capture suivante',
+    shotCount: (i: number, n: number) => `${i} sur ${n}`,
     status: { live: 'En production', 'in-progress': 'En cours', done: 'Terminé' },
   },
   categories: { web: 'Web', erp: 'ERP', api: 'API', mobile: 'Mobile', ai: 'IA' },
@@ -69,7 +68,6 @@ export const fr = {
       messageMax: 'Votre message est trop long (2000 caractères maximum).',
     },
   },
-  progress: { label: 'Total lu' },
   footer: { built: 'Conçu avec React, Tailwind CSS et Framer Motion.', top: 'Haut de page' },
-  notFound: { title: 'Page introuvable', text: 'Cette adresse ne mène nulle part.', back: 'Retour à l’accueil' },
+  notFound: { title: 'Page introuvable', text: 'Cette adresse est restée à l’ombre : la page n’existe pas ou a changé de place.', back: 'Retour à l’accueil' },
 }

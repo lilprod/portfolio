@@ -2,6 +2,7 @@ import { Suspense, useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useI18n } from '../../i18n'
+import { useCastVariables, useLomeSun } from '../../lib/sun'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { ScrollTotal } from './ScrollTotal'
@@ -32,14 +33,16 @@ function ScrollManager() {
 }
 
 export function Layout() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { pathname } = useLocation()
+  // Toutes les ombres du site tombent dans le sens du soleil de Lomé, à l'heure de la visite
+  useCastVariables(useLomeSun(lang))
 
   return (
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-signal focus:px-4 focus:py-2 focus:text-on-signal"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:text-on-signal"
       >
         {t.a11y.skip}
       </a>

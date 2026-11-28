@@ -20,7 +20,7 @@ type FormValues = z.infer<ReturnType<typeof makeSchema>>
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const field =
-  'mt-2 block w-full rounded-[2px] border border-line-strong bg-bg px-3.5 py-3 text-base text-ink transition-colors placeholder:text-muted hover:border-ink focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-[invalid=true]:border-danger'
+  'mt-2 block w-full rounded-[10px] border-2 border-line-strong bg-bg px-3.5 py-3 text-base text-ink transition-colors placeholder:text-muted hover:border-ink focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[invalid=true]:border-danger'
 
 const formId: string | undefined = import.meta.env.VITE_FORMSPREE_ID
 
@@ -74,7 +74,7 @@ export function Contact() {
     input: JSX.Element,
   ) => (
     <div>
-      <label htmlFor={id} className="text-sm font-semibold">
+      <label htmlFor={id} className="text-[0.9375rem] font-bold">
         {label}
       </label>
       {input}
@@ -87,26 +87,26 @@ export function Contact() {
   )
 
   return (
-    <Section id="contact" title={t.contact.title}>
+    <Section id="contact" title={t.contact.title} invert>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <p className="max-w-[30ch] text-pretty text-[1.3125rem] font-medium leading-[1.45] [font-stretch:92%] sm:text-[1.625rem]">
+          <p className="max-w-[24ch] text-pretty text-[1.625rem] font-bold leading-[1.15] [font-stretch:85%] sm:text-[2.25rem]">
             {t.contact.lead}
           </p>
           <a
             href={`mailto:${profile.email}`}
-            className="group mt-8 inline-flex max-w-full items-center gap-2 break-all text-[clamp(1.125rem,4.6vw,1.75rem)] font-semibold text-accent"
+            className="group mt-8 inline-flex max-w-full items-center gap-2 break-all text-[clamp(1.125rem,4.6vw,1.75rem)] font-bold text-accent"
           >
             <span className="link-ink">{profile.email}</span>
             <ArrowUpRightIcon className="size-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
 
           <h3 className="sr-only">{t.contact.direct}</h3>
-          <ul className="mt-10 border-t border-line">
-            <li className="flex items-center gap-3 border-b border-line py-4 text-muted">
+          <ul className="mt-10 border-t-2 border-ink">
+            <li className="flex items-center gap-3 border-b border-line-strong/50 py-4 text-muted">
               <PinIcon /> {profile.location}
             </li>
-            <li className="border-b border-line">
+            <li className="border-b border-line-strong/50">
               <a
                 href={profile.socials.github}
                 target="_blank"
@@ -117,7 +117,7 @@ export function Contact() {
                 <ArrowUpRightIcon className="ml-auto size-4 text-muted" />
               </a>
             </li>
-            <li className="border-b border-line">
+            <li className="border-b border-line-strong/50">
               <a
                 href={profile.socials.linkedin}
                 target="_blank"
@@ -132,8 +132,8 @@ export function Contact() {
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7">
-          <div className="rounded-[2px] border border-line bg-surface p-5 sm:p-8">
-            <h3 className="type-h3 flex items-center gap-2.5 text-[1.3125rem]">
+          <div className="drop rounded-[18px] border-2 border-ink bg-surface p-5 [--d:10px] sm:p-8">
+            <h3 className="type-h3 flex items-center gap-2.5 text-[1.5rem]">
               <MailIcon /> {t.contact.write}
             </h3>
             {!formId ? (

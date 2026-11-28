@@ -1,45 +1,65 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
 
 /* Le mode sombre s'active avec la classe .dark sur <html> (script inline de index.html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Direction « Le Grand Livre » : encre indigo + accent souci. Voir DESIGN.md.
-   --accent sert au texte et aux traits ; --signal aux fonds (boutons, sélection). */
-:root {
-  --bg: #f5f5fa;
-  --surface: #ffffff;
-  --surface-2: #ececf6;
-  --line: #dadaea;
-  --line-strong: #8487b3;
-  --ink: #15173d;
-  --muted: #4d5079;
-  --accent: #8f5200;
-  --signal: #ffb547;
-  --on-signal: #14122b;
-  --danger: #b42318;
-  --grain-opacity: 0.035;
+/*
+ * Direction « Plein midi » : la lumière de Lomé. Voir DESIGN.md.
+ * Jour (clair) : jaune mangue, encre vert palmier, ombres latérite.
+ * Nuit (sombre) : vert palmier profond, encre crème, accent mangue.
+ * .dusk inverse localement le jeu (section Contact + pied de page : la tombée du jour).
+ * .night impose la nuit quel que soit le thème (visionneuse de captures).
+ */
+:root,
+.dark .dusk {
+  --bg: #ffc93c;
+  --surface: #fff3cc;
+  --surface-2: #ffe28a;
+  --line: #d9a02a;
+  --line-strong: #6b5416;
+  --ink: #10291e;
+  --muted: #4a3f12;
+  --accent: #8f2a0b;
+  --signal: #10291e;
+  --on-signal: #ffc93c;
+  --cast: #d9481f;
+  --drop: #10291e;
+  --sun: #ffe79a;
+  --danger: #9b1c1c;
+  --grain-opacity: 0.05;
   color-scheme: light;
 }
 
-.dark {
-  --bg: #0e1030;
-  --surface: #161a42;
-  --surface-2: #1e2356;
-  --line: #2b3170;
-  --line-strong: #6a71b8;
-  --ink: #f1eef9;
-  --muted: #aeb0d3;
-  --accent: #ffb547;
-  --signal: #ffb547;
-  --on-signal: #14122b;
-  --danger: #ff8f7a;
-  --grain-opacity: 0.06;
+.dark,
+.night,
+:root:not(.dark) .dusk {
+  --bg: #0b2219;
+  --surface: #113024;
+  --surface-2: #173d2f;
+  --line: #24503f;
+  --line-strong: #5e8b77;
+  --ink: #fff0cf;
+  --muted: #b5c7b0;
+  --accent: #ffc93c;
+  --signal: #ffc93c;
+  --on-signal: #0b2219;
+  --cast: #c8461f;
+  --drop: #c8461f;
+  --sun: #163d2e;
+  --danger: #ff9c85;
+  --grain-opacity: 0.07;
   color-scheme: dark;
 }
 
+/* Direction de l'ombre : posée en JS selon l'heure à Lomé (src/lib/sun.ts) ; défaut = milieu d'après-midi */
+:root {
+  --cast-x: -0.6;
+  --cast-y: 0.8;
+}
+
 @theme inline {
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -51,6 +71,9 @@
   --color-accent: var(--accent);
   --color-signal: var(--signal);
   --color-on-signal: var(--on-signal);
+  --color-cast: var(--cast);
+  --color-drop: var(--drop);
+  --color-sun: var(--sun);
   --color-danger: var(--danger);
 }
 
@@ -69,13 +92,18 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
     font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
-  /* Grain : texture statique, sous le contenu */
+  .dusk {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  /* Grain : texture statique, comme un aplat imprimé */
   body::before {
     content: "";
     position: fixed;
@@ -83,78 +111,96 @@
     z-index: -1;
     pointer-events: none;
     opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.6 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 0 0.05 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
   ::selection {
-    background: var(--signal);
-    color: var(--on-signal);
+    background: var(--ink);
+    color: var(--bg);
   }
 }
 
 @layer components {
-  /* Display : Archivo très condensé, le nom devient image */
+  /* Display : Bricolage au plus serré et au plus gras ; le nom devient une affiche */
   .type-display {
     font-weight: 800;
-    font-stretch: 68%;
-    line-height: 0.86;
-    letter-spacing: -0.02em;
+    font-stretch: 75%;
+    line-height: 0.8;
+    letter-spacing: -0.018em;
   }
   .type-h1 {
-    font-weight: 750;
-    font-stretch: 72%;
-    line-height: 0.95;
-    letter-spacing: -0.015em;
+    font-weight: 780;
+    font-stretch: 78%;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
   }
   .type-h2 {
-    font-weight: 750;
-    font-stretch: 75%;
-    line-height: 0.95;
-    letter-spacing: -0.01em;
+    font-weight: 780;
+    font-stretch: 78%;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
   }
   .type-h3 {
-    font-weight: 650;
+    font-weight: 680;
     font-stretch: 90%;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
   .num {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Réglure de grand livre, estompée vers les bords */
-  .ledger-rules {
-    background-image:
-      linear-gradient(to bottom, transparent calc(100% - 1px), var(--line) 0),
-      linear-gradient(to right, transparent calc(100% - 1px), color-mix(in srgb, var(--line) 60%, transparent) 0);
-    background-size: 100% 2.5rem, 12.5% 100%;
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, #000 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, #000 20%, transparent 75%);
+  /* Ombre portée d'un titre : une extrusion latérite dans le sens du soleil de Lomé */
+  .cast-text {
+    --s: 0.011em;
+    text-shadow:
+      calc(var(--cast-x) * var(--s)) calc(var(--cast-y) * var(--s)) 0 var(--cast),
+      calc(var(--cast-x) * var(--s) * 2) calc(var(--cast-y) * var(--s) * 2) 0 var(--cast),
+      calc(var(--cast-x) * var(--s) * 3) calc(var(--cast-y) * var(--s) * 3) 0 var(--cast),
+      calc(var(--cast-x) * var(--s) * 4) calc(var(--cast-y) * var(--s) * 4) 0 var(--cast),
+      calc(var(--cast-x) * var(--s) * 5) calc(var(--cast-y) * var(--s) * 5) 0 var(--cast),
+      calc(var(--cast-x) * var(--s) * 6) calc(var(--cast-y) * var(--s) * 6) 0 var(--cast);
   }
 
-  /* Lueur qui suit le pointeur (variables --mx / --my posées en JS) */
-  .spotlight {
-    background: radial-gradient(
-      22rem circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--signal) 22%, transparent),
-      transparent 70%
-    );
+  /* Ombre dure d'un objet posé au soleil (panneaux, boutons) */
+  .drop {
+    --d: 6px;
+    box-shadow: calc(var(--cast-x) * var(--d)) calc(var(--cast-y) * var(--d)) 0 var(--drop);
+  }
+
+  /* Claustra : le bloc ajouré des façades de Lomé, en trame de fond */
+  .claustra {
+    background-image:
+      radial-gradient(circle at 50% 50%, transparent 0.62rem, color-mix(in srgb, var(--ink) 9%, transparent) 0.66rem, transparent 0.7rem),
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+  }
+
+  /* Trame de claustra sur une planche de projet (quelle que soit sa couleur) */
+  .claustra-board {
+    background-image:
+      radial-gradient(circle at 50% 50%, transparent 1.15rem, rgb(255 255 255 / 0.1) 1.2rem, rgb(255 255 255 / 0.1) 1.3rem, transparent 1.35rem),
+      linear-gradient(to right, rgb(255 255 255 / 0.08) 2px, transparent 2px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 2px, transparent 2px);
+    background-size: 3rem 3rem;
   }
 
   /* Lien souligné qui se trace au survol */
   .link-ink {
     background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
+    background-size: 0% 2px;
     background-position: 0 100%;
     background-repeat: no-repeat;
     transition: background-size 0.25s ease;
   }
   .link-ink:hover,
   .link-ink:focus-visible {
-    background-size: 100% 1px;
+    background-size: 100% 2px;
   }
 }
 
@@ -167,62 +213,30 @@
   }
 }
 
-/* ——— Immersion : hero ——— */
-@layer components {
-  /* Plan du fond : grande grille de colonnes, plus lente que la réglure */
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
-    background-size: 8.333% 100%, 100% 10rem;
-    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
-    mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
-  }
-  /* Lueur : indigo clair + une pointe de souci, très diffuse */
-  .hero-glow {
-    border-radius: 9999px;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, #6b72ff 34%, transparent),
-      color-mix(in srgb, var(--signal) 10%, transparent) 55%,
-      transparent
-    );
-    opacity: 0.55;
-  }
-  :root:not(.dark) .hero-glow {
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, #8a90ff 30%, transparent),
-      color-mix(in srgb, var(--signal) 18%, transparent) 55%,
-      transparent
-    );
-    opacity: 0.7;
-  }
-}
-
 /* ——— Transitions de page (View Transitions API, via <Link viewTransition>) ——— */
 .site-header {
   view-transition-name: site-header;
 }
 ::view-transition-group(*) {
-  animation-duration: 0.55s;
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.15, 1);
 }
 ::view-transition-old(root) {
-  animation: vt-out 0.25s ease both;
+  animation: vt-out 0.3s ease both;
 }
 ::view-transition-new(root) {
-  animation: vt-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both;
+  animation: vt-in 0.5s cubic-bezier(0.2, 0.75, 0.15, 1) 0.08s both;
 }
 @keyframes vt-out {
   to {
     opacity: 0;
+    transform: scale(0.985);
   }
 }
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

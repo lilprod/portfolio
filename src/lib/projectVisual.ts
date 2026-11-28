@@ -1,16 +1,20 @@
 import type { Category, Project } from '../types'
 
-/** Palettes des couvertures générées : elles restent sombres dans les deux thèmes */
-export const coverPalettes: Record<Category, { bg: string; deep: string; fg: string }> = {
-  erp: { bg: '#1b1e52', deep: '#11133a', fg: '#ffb547' },
-  web: { bg: '#0f3433', deep: '#0a2322', fg: '#7fe0c4' },
-  api: { bg: '#34163f', deep: '#230d2b', fg: '#f6a6d6' },
-  mobile: { bg: '#3a2210', deep: '#26150a', fg: '#ffb27a' },
-  ai: { bg: '#0f2747', deep: '#091a31', fg: '#9ccbff' },
+/**
+ * Palettes des « planches » de projet (fond des captures ou couverture générée).
+ * Elles restent identiques dans les deux thèmes, comme une affiche imprimée.
+ */
+export const coverPalettes: Record<Category, { bg: string; fg: string; cast: string }> = {
+  erp: { bg: '#10291e', fg: '#ffc93c', cast: '#d9481f' },
+  web: { bg: '#d9481f', fg: '#fff3cc', cast: '#7a240a' },
+  api: { bg: '#0f5e5a', fg: '#ffe79a', cast: '#06302d' },
+  mobile: { bg: '#f2728c', fg: '#10291e', cast: '#a3243f' },
+  ai: { bg: '#ffc93c', fg: '#10291e', cast: '#d9481f' },
 }
 
-export type Pattern = 'ledger' | 'weave' | 'arcs' | 'dots'
-const patterns: Pattern[] = ['ledger', 'weave', 'arcs', 'dots']
+/** Motifs inspirés des façades de Lomé : claustras, persiennes, losanges, lever de soleil */
+export type Pattern = 'claustra' | 'louvers' | 'diamonds' | 'sunrise'
+const patterns: Pattern[] = ['claustra', 'louvers', 'diamonds', 'sunrise']
 
 /** Hachage FNV-1a : stable, pour que chaque slug garde son motif */
 export function hash(input: string): number {
@@ -44,4 +48,14 @@ export function paletteFor(project: Project) {
 /** Une vraie image a remplacé le placeholder ? */
 export function hasRealCover(project: Project): boolean {
   return !!project.cover.src && !/placeholder\.svg$/.test(project.cover.src)
+}
+
+/** Captures réelles du projet : la couverture d'abord, puis les images de la galerie (sans doublon) */
+export function screenshotsOf(project: Project): { src: string; alt: Project['cover']['alt'] }[] {
+  const list: { src: string; alt: Project['cover']['alt'] }[] = []
+  if (hasRealCover(project)) list.push({ src: project.cover.src, alt: project.cover.alt })
+  for (const m of project.media ?? []) {
+    if (m.type === 'image' && !list.some((x) => x.src === m.src)) list.push({ src: m.src, alt: m.alt })
+  }
+  return list
 }

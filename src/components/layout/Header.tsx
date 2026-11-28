@@ -70,24 +70,25 @@ export function Header() {
 
   return (
     <header
-      className={`site-header sticky top-0 z-40 border-b bg-bg transition-colors duration-300 ${
-        scrolled || open ? 'border-line' : 'border-transparent'
+      className={`site-header sticky top-0 z-40 border-b-2 bg-bg transition-colors duration-300 ${
+        scrolled || open ? 'border-ink' : 'border-transparent'
       }`}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)} aria-label={t.a11y.home}>
+          {/* Monogramme : un disque (le soleil) qui porte l'ombre du moment */}
           <span
             aria-hidden="true"
-            className="grid size-9 place-items-center rounded-[2px] bg-signal text-[0.9375rem] font-extrabold text-on-signal [font-stretch:75%]"
+            className="drop grid size-10 place-items-center rounded-full bg-signal text-base font-extrabold tracking-[-0.04em] text-on-signal [--d:3px] [--drop:var(--cast)] [font-stretch:75%] transition-transform duration-300 group-hover:-rotate-12"
           >
             PK
           </span>
-          <span className="font-semibold leading-tight [font-stretch:85%]">
+          <span className="text-[1.0625rem] font-bold leading-tight [font-stretch:85%]">
             Prodige <span className="hidden min-[360px]:inline">Kossigan</span>
           </span>
         </Link>
 
-        <nav aria-label={t.a11y.mainNav} className="hidden items-center gap-1 md:flex">
+        <nav aria-label={t.a11y.mainNav} className="relative isolate hidden items-center gap-0.5 md:flex">
           {links.map((link) => {
             const isActive = active === link.key
             return (
@@ -95,19 +96,19 @@ export function Header() {
                 key={link.key}
                 to={{ pathname: '/', hash: link.hash }}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative px-3 py-2 text-[0.9375rem] transition-colors ${
-                  isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                className={`relative rounded-full px-4 py-2 text-[0.9375rem] font-semibold transition-colors ${
+                  isActive ? 'text-on-signal' : 'text-ink hover:text-accent'
                 }`}
               >
-                {t.nav[link.key]}
                 {isActive && (
                   <motion.span
                     layoutId="nav-mark"
                     aria-hidden="true"
-                    className="absolute inset-x-3 -bottom-px h-[2px] bg-accent"
+                    className="absolute inset-0 -z-10 rounded-full bg-signal"
                     transition={{ type: 'spring', stiffness: 500, damping: 40 }}
                   />
                 )}
+                {t.nav[link.key]}
               </Link>
             )
           })}
@@ -118,7 +119,7 @@ export function Header() {
           <ThemeToggle />
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-[2px] text-ink md:hidden"
+            className="grid size-11 place-items-center rounded-full text-ink md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
@@ -147,12 +148,12 @@ export function Header() {
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * i, duration: 0.25 }}
-                  className="border-b border-line"
+                  className="border-b-2 border-ink"
                 >
                   <Link
                     to={{ pathname: '/', hash: link.hash }}
                     onClick={() => setOpen(false)}
-                    className="type-h2 block py-5 text-[2.75rem] text-ink"
+                    className="type-h2 cast-text block py-5 text-[3.25rem] text-ink"
                   >
                     {t.nav[link.key]}
                   </Link>

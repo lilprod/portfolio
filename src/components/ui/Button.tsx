@@ -16,11 +16,13 @@ type Props = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>
 
 const base =
-  'group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[2px] px-5 text-[0.9375rem] font-semibold transition-[background-color,color,border-color,transform] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60'
+  'group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-base font-bold [font-stretch:92%] transition-[background-color,color,border-color,transform] duration-200 disabled:cursor-not-allowed disabled:opacity-60'
 
+// Le bouton principal est un objet posé au soleil : ombre dure, il s'enfonce dans son ombre au clic
 const variants: Record<Variant, string> = {
-  solid: 'bg-signal text-on-signal hover:bg-[color-mix(in_srgb,var(--signal)_86%,white)]',
-  outline: 'border border-line-strong text-ink hover:border-accent hover:text-accent',
+  solid:
+    'drop [--drop:var(--cast)] border-2 border-signal bg-signal text-on-signal hover:-translate-y-0.5 active:translate-x-[calc(var(--cast-x)*4px)] active:translate-y-[calc(var(--cast-y)*4px)]',
+  outline: 'border-2 border-ink text-ink hover:bg-ink hover:text-bg',
   ghost: 'px-0 text-ink hover:text-accent',
 }
 

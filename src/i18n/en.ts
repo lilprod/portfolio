@@ -8,16 +8,10 @@ export const en: typeof fr = {
   hero: {
     work: 'View my work',
     contact: 'Contact me',
-    balanced: 'Balanced',
-    journal: 'Delivery journal',
-    debit: 'Need',
-    credit: 'Delivered',
-    gap: 'Difference',
-    rows: [
-      { need: 'Payments keyed into the ERP by hand', done: 'Import web service into Sage X3' },
-      { need: 'Paper-based patient journeys', done: '.NET 8 hospital information system' },
-      { need: 'Fragile billing for thousands of subscribers', done: 'Hardened billing scripts' },
-    ],
+    clock: (time: string, elevation: number) =>
+      `It is ${time} in Lomé. The sun stands ${elevation}° above the horizon there, so this name casts its shadow the way it would outside right now.`,
+    night: (time: string) => `It is ${time} in Lomé and the sun has set: tonight the shadow comes from the street lights.`,
+    hint: 'Move your mouse: the sun follows you.',
   },
   about: { title: 'About', skills: 'Skills', cv: 'Download my CV', based: 'Based in' },
   projects: {
@@ -46,6 +40,11 @@ export const en: typeof fr = {
     year: 'Year',
     statusLabel: 'Status',
     links: 'Links',
+    gallery: 'Enlarge screenshot',
+    close: 'Close',
+    prev: 'Previous screenshot',
+    next2: 'Next screenshot',
+    shotCount: (i: number, n: number) => `${i} of ${n}`,
     status: { live: 'Live', 'in-progress': 'In progress', done: 'Completed' },
   },
   categories: { web: 'Web', erp: 'ERP', api: 'API', mobile: 'Mobile', ai: 'AI' },
@@ -71,7 +70,6 @@ export const en: typeof fr = {
       messageMax: 'Your message is too long (2000 characters maximum).',
     },
   },
-  progress: { label: 'Total read' },
   footer: { built: 'Built with React, Tailwind CSS and Framer Motion.', top: 'Back to top' },
-  notFound: { title: 'Page not found', text: 'This address leads nowhere.', back: 'Back to home' },
+  notFound: { title: 'Page not found', text: 'This address stayed in the shade: the page does not exist or has moved.', back: 'Back to home' },
 }
