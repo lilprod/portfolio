@@ -61,7 +61,7 @@ export function Shot({ src, alt, eager = false, className = '', onOrientation, f
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onLoad={(e) => detect(e.currentTarget)}
-      className={`block border-[#10291e] bg-[#10291e] shadow-[0_24px_48px_-20px_rgba(16,41,30,0.55)] transition-opacity duration-500 ${framing} ${
+      className={`block border-[#1a0f0e] bg-[#1a0f0e] shadow-[0_24px_48px_-20px_rgba(26,15,14,0.55)] transition-opacity duration-500 ${framing} ${
         orientation === 'unknown' ? 'opacity-0' : 'opacity-100'
       } ${className}`}
     />
