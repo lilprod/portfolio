@@ -5,11 +5,11 @@ import type { Category, Project } from '../types'
  * Elles restent identiques dans les deux thèmes, comme une affiche imprimée.
  */
 export const coverPalettes: Record<Category, { bg: string; fg: string; cast: string }> = {
-  erp: { bg: '#1a0f0e', fg: '#ff4a3d', cast: '#e1251b' },
-  web: { bg: '#e1251b', fg: '#fff5f3', cast: '#6e0c10' },
-  api: { bg: '#7a0e12', fg: '#ffe4e0', cast: '#3d0608' },
-  mobile: { bg: '#f4d9d5', fg: '#1a0f0e', cast: '#e1251b' },
-  ai: { bg: '#ffffff', fg: '#e1251b', cast: '#1a0f0e' },
+  erp: { bg: '#1a0f0e', fg: '#f2a066', cast: '#d9733b' },
+  web: { bg: '#d9733b', fg: '#fff6ee', cast: '#6e3010' },
+  api: { bg: '#7a3a16', fg: '#fce6d4', cast: '#3d1a08' },
+  mobile: { bg: '#fce6d4', fg: '#1a0f0e', cast: '#d9733b' },
+  ai: { bg: '#ee9a5c', fg: '#1a0f0e', cast: '#b4551f' },
 }
 
 /** Motifs inspirés des façades de Lomé : claustras, persiennes, losanges, lever de soleil */

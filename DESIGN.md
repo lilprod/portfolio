@@ -4,7 +4,7 @@ Le portfolio d’un ingénieur logiciel qui vit et travaille à Lomé. Plutôt q
 on part d’une chose que seul ce site peut montrer : **la lumière de Lomé, à l’heure exacte de la visite**.
 
 - **Le nom porte une ombre réelle.** Dans le hero, « Prodige Kossigan » est composé en très grand et projette
-  une ombre rouge extrudée. Sa direction et sa longueur sont calculées à partir de la position du soleil
+  une ombre orange extrudée. Sa direction et sa longueur sont calculées à partir de la position du soleil
   au-dessus de Lomé, maintenant (`src/lib/sun.ts`) : le matin elle part vers la droite, le soir vers la gauche,
   à midi elle est courte, la nuit un « réverbère » prend le relais. Une phrase le dit en clair
   (« Il est 13 h 50 à Lomé. Le soleil y est à 48° au-dessus de l’horizon… »), avec un petit cadran.
@@ -15,9 +15,9 @@ on part d’une chose que seul ce site peut montrer : **la lumière de Lomé, à
   à 17 h ne voit pas exactement le même site.
 - **La journée se lit au défilement** : le soleil se couche quand on quitte le hero (l’ombre s’allonge),
   la lumière parcourt la phrase d’introduction mot à mot, et la page se termine à la tombée du jour :
-  la section Contact et le pied de page passent en couleurs inversées, un soleil rouge descend derrière le nom.
+  la section Contact et le pied de page passent en couleurs inversées, un soleil orange descend derrière le nom.
 
-Un blanc et un rouge, comme une affiche : un soleil rouge sur fond blanc ;
+Un blanc et un orange sourd, comme une affiche : un soleil abricot sur fond blanc ;
 les couvertures générées reprennent les **claustras** et **persiennes** des façades modernistes de Lomé
 plutôt que des motifs de pagne.
 
@@ -26,9 +26,9 @@ plutôt que des motifs de pagne.
 | Rejeté | Raison | Choix retenu |
 | --- | --- | --- |
 | « Le Grand Livre » (fond indigo #0E1030, souci, réglures comptables) | Refusé par le propriétaire : l’indigo n’accroche pas, la métaphore comptable enferme dans Sage X3 | Plus aucune réglure, colonne débit/crédit ni total ; seule la plomberie (routes, transitions, formulaire) est conservée |
-| Fond indigo, marine ou violet ; dégradés violets | Interdit par le brief, déjà vu | Blanc et rouge vif le jour, rouge-noir profond la nuit (palette révisée à la demande du propriétaire) |
+| Fond indigo, marine ou violet ; dégradés violets | Interdit par le brief, déjà vu | Blanc et orange sourd le jour, brun-noir profond la nuit (palette révisée à la demande du propriétaire) |
 | Quasi-noir + vert acide | Cliché « dev portfolio » | Le vert est une couleur de fond profonde, l’accent est chaud |
-| Crème + serif + terracotta | Cliché éditorial généré | Une grotesque expressive (Bricolage), fond blanc, rouge vif réservé aux ombres, au soleil et aux boutons |
+| Crème + serif + terracotta | Cliché éditorial généré | Une grotesque expressive (Bricolage), fond blanc, orange réservé aux ombres, au soleil et aux boutons |
 | Verre dépoli, flou | Illisible, générique | Aplats opaques, bordures de 2 px, ombres dures |
 | Grille de cartes identiques à ombre grise floue | Kit SaaS | Ombre dure orientée par le soleil, carte phare pleine largeur avec capture écran + mobile |
 | Surtitres en capitales espacées, numérotation 01/02/03 | Tics de page générée | Titres énormes sans surtitre ; seuls les années du parcours sont des chiffres (c’est une séquence) |
@@ -36,48 +36,49 @@ plutôt que des motifs de pagne.
 
 ## Palette (tokens dans `src/index.css`)
 
-Palette **blanc + rouge** (affiche). Deux jeux : **jour** (thème clair, par défaut) et **nuit** (thème sombre).
-`.dusk` inverse localement le jeu (Contact + pied de page : le jour passe en rouge-noir, un soleil rouge se couche
-derrière le nom) ; `.night` impose la nuit (visionneuse de captures). Plus aucun vert ni jaune.
+Palette **blanc + orange sourd** (abricot, orange brûlé), jamais vif. Deux jeux : **jour** (thème clair, par défaut)
+et **nuit** (thème sombre). `.dusk` inverse localement le jeu (Contact + pied de page : brun-noir, un soleil orange
+brûlé se couche derrière le nom) ; `.night` impose la nuit (visionneuse de captures). Plus aucun rouge, vert ni jaune.
 
 | Token | Jour | Nuit | Rôle |
 | --- | --- | --- | --- |
-| `--bg` | `#FFFFFF` blanc | `#140708` rouge-noir | fond de page |
-| `--surface` | `#FFF5F3` | `#200C0D` | cartes, panneaux, champs |
-| `--surface-2` | `#FFE4E0` | `#2C1112` | survol discret |
-| `--line` | `#F0C4BF` | `#4A2022` | séparateurs décoratifs |
-| `--line-strong` | `#8A6A66` | `#A07873` | bordures de champs (≥ 3:1) |
-| `--ink` | `#1A0F0E` noir chaud | `#FFF4F0` blanc cassé | texte, bordures 2 px, contours |
-| `--muted` | `#5C4442` | `#D8B8B2` | texte secondaire |
-| `--accent` | `#B4141B` rouge foncé | `#FF4A3D` | liens d’accent (e-mail, code, démo) |
-| `--signal` / `--on-signal` | `#E1251B` / `#FFFFFF` | `#FF4A3D` / `#140708` | bouton principal, filtre actif, navigation active |
-| `--cast` | `#E1251B` rouge vif | `#C71F16` rouge profond | **ombres portées** (décor uniquement, jamais du texte) |
-| `--drop` | `#1A0F0E` | `#C71F16` | ombre dure sous les cartes et panneaux |
-| `--sun` | `#EE3B2F` | `#A3141A` | disque du hero, 404 (la lune rouge la nuit) |
+| `--bg` | `#FFFFFF` blanc | `#17100B` brun-noir | fond de page |
+| `--surface` | `#FFF6EE` | `#241810` | cartes, panneaux, champs |
+| `--surface-2` | `#FCE6D4` | `#302016` | survol discret |
+| `--line` | `#F0CDB0` | `#4A3322` | séparateurs décoratifs |
+| `--line-strong` | `#8A6A55` | `#A08060` | bordures de champs (≥ 3:1) |
+| `--ink` | `#1A0F0E` noir chaud | `#FFF4EA` crème | texte, bordures 2 px, contours |
+| `--muted` | `#5A4538` | `#D9C0A8` | texte secondaire |
+| `--accent` | `#9C4A1A` orange brûlé foncé | `#F2A066` abricot | liens d’accent (e-mail, code, démo) |
+| `--signal` / `--on-signal` | `#B4551F` / `#FFFFFF` | `#F2A066` / `#17100B` | bouton principal, filtre actif, navigation active |
+| `--cast` | `#D9733B` orange brûlé | `#A9521F` | **ombres portées** (décor uniquement, jamais du texte) |
+| `--drop` | `#1A0F0E` | `#A9521F` | ombre dure sous les cartes et panneaux |
+| `--sun` | `#EE9A5C` abricot | `#B8602E` | disque du hero, 404 |
 | `--danger` | `#9B1C1C` | `#FF9C85` | erreurs de formulaire |
 
 Contrastes vérifiés (WCAG 2.x) :
 
 | Paire | Jour | Nuit |
 | --- | --- | --- |
-| `ink` sur `bg` | 18,8:1 | 18,3:1 |
-| `ink` sur `surface` | 17,5:1 | 17,4:1 |
-| `muted` sur `bg` | 8,9:1 | 10,7:1 |
-| `muted` sur `surface` | 8,3:1 | 10,2:1 |
-| `accent` sur `bg` | 6,9:1 | 5,9:1 |
-| `accent` sur `surface` | 6,4:1 | 5,6:1 |
-| `on-signal` sur `signal` | 4,7:1 (blanc sur `#E1251B`, texte gras) | 5,9:1 |
-| `line-strong` sur `bg` (UI) | 4,9:1 | 5,1:1 |
-| `danger` sur `surface` | 7,6:1 | 9,2:1 |
+| `ink` sur `bg` | 18,8:1 | 17,4:1 |
+| `ink` sur `surface` | 17,6:1 | 16,0:1 |
+| `muted` sur `bg` | 9,0:1 | 10,8:1 |
+| `muted` sur `surface` | 8,4:1 | 9,9:1 |
+| `accent` sur `bg` | 6,2:1 | 9,0:1 |
+| `accent` sur `surface` | 5,8:1 | 8,2:1 |
+| `on-signal` sur `signal` | 4,9:1 | 9,0:1 |
+| `line-strong` sur `bg` (UI) | 4,9:1 | 5,2:1 |
+| `ink` sur `sun` (grand titre) | 8,4:1 | — |
+| `danger` sur `surface` | 7,6:1 | 8,5:1 |
 
-`--cast` n’est jamais utilisé pour du texte (`#E1251B` sur blanc : 4,7:1, mais réservé aux extrusions, au trait de
-progression et aux puces) ; tout texte rouge passe par `--accent`. Le grand nom du hero (encre) sur le disque
-solaire `#EE3B2F` reste ≥ 3:1 (grand corps).
+`--cast` (`#D9733B`) n’est jamais utilisé pour du texte : seulement pour les extrusions, le trait de
+progression et les puces. Tout texte orange passe par `--accent`. Le soleil (`#EE9A5C`) et l’ombre (`#D9733B`)
+sont deux oranges distincts : le disque est clair, l’extrusion plus saturée et plus sombre.
 
 ### Planches de projet
 
 Chaque projet a une « planche » de couleur fixe (identique dans les deux thèmes, comme une affiche) :
-ERP noir `#1A0F0E` (texte `#FF4A3D`), Web rouge `#E1251B`, API rouge profond `#7A0E12`, Mobile rose-gris `#F4D9D5`, IA blanc `#FFFFFF` (texte rouge).
+ERP noir `#1A0F0E` (texte `#F2A066`), Web orange `#D9733B`, API brun `#7A3A16`, Mobile crème-pêche `#FCE6D4`, IA abricot `#EE9A5C`.
 - **Avec captures réelles** (`cover.src`, `media[]` de type image) : la capture est posée sur la planche,
   cadrée selon ses proportions détectées au chargement : **écran** (bord supérieur épais façon barre de fenêtre,
   sans faux boutons) ou **téléphone** (≥ 1,6:1, coins arrondis). Sur la carte phare et la page projet,
@@ -116,7 +117,7 @@ Le contraste vient de la chasse et de la graisse, pas d’une seconde famille.
 
 ## Composants
 
-- **Bouton principal** : pilule pleine `signal`, ombre dure rouge ; il « s’enfonce dans son ombre » au clic.
+- **Bouton principal** : pilule pleine `signal`, ombre dure orange ; il « s’enfonce dans son ombre » au clic.
 - **Bouton secondaire** : pilule contour 2 px `ink`, se remplit au survol.
 - **Filtres** : pilules contour, actif plein `ink` ; `aria-pressed`, compteur.
 - **Navigation** : pastille pleine qui glisse vers la section active (`layoutId`), `aria-current`.
@@ -135,8 +136,8 @@ Principe : **un seul soleil**. Tout ce qui bouge raconte la course du soleil ; s
    s’allonge avec la distance. En quittant le hero, elle revient à l’heure de Lomé.
 3. **Défilement** : le soleil se couche (disque qui descend, ombre ×2,6), les lignes du nom s’écartent ;
    les titres de section arrivent grands et se resserrent ; la phrase d’introduction s’éclaire mot à mot
-   (épinglée) ; la frise du parcours se trace en rouge ; les captures glissent dans leur planche (parallaxe) ;
-   le soleil rouge se couche derrière « Kossigan » dans le pied de page ; trait de progression sous l’en-tête.
+   (épinglée) ; la frise du parcours se trace en orange ; les captures glissent dans leur planche (parallaxe) ;
+   le soleil orange se couche derrière « Kossigan » dans le pied de page ; trait de progression sous l’en-tête.
 4. **Transitions de page** : View Transitions natives (`<Link viewTransition>`) ; la planche de la carte
    devient la grande planche de la page projet (même `view-transition-name`).
 5. **Réponses aux actions** : réarrangement animé des filtres, menu mobile plein écran, visionneuse.

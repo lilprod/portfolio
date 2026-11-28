@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
   <rect width="640" height="360" fill="#1a0f0e"/>
-  <g stroke="#3a2220" stroke-width="1">
+  <g stroke="#3a2a1c" stroke-width="1">
     <path d="M0 40H640M0 80H640M0 120H640M0 160H640M0 200H640M0 240H640M0 280H640M0 320H640"/>
     <path d="M112 0V360M224 0V360M336 0V360M448 0V360M560 0V360"/>
   </g>
-  <text x="320" y="190" text-anchor="middle" font-family="monospace" font-size="18" fill="#d8b8b2">aperçu à remplacer</text>
+  <text x="320" y="190" text-anchor="middle" font-family="monospace" font-size="18" fill="#d9c0a8">aperçu à remplacer</text>
 </svg>

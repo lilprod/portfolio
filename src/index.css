@@ -6,26 +6,26 @@
 
 /*
  * Direction « Plein midi » : la lumière de Lomé. Voir DESIGN.md.
- * Jour (clair) : blanc, encre quasi noire chaude, rouge vif (ombres, soleil, boutons).
- * Nuit (sombre) : rouge-noir profond, encre blanc cassé, accent rouge éclairci.
+ * Jour (clair) : blanc, encre quasi noire chaude, orange sourd (ombres, soleil, boutons).
+ * Nuit (sombre) : brun-noir profond, encre blanc crème, accent orange abricot.
  * .dusk inverse localement le jeu (section Contact + pied de page : la tombée du jour).
  * .night impose la nuit quel que soit le thème (visionneuse de captures).
  */
 :root,
 .dark .dusk {
   --bg: #ffffff;
-  --surface: #fff5f3;
-  --surface-2: #ffe4e0;
-  --line: #f0c4bf;
-  --line-strong: #8a6a66;
+  --surface: #fff6ee;
+  --surface-2: #fce6d4;
+  --line: #f0cdb0;
+  --line-strong: #8a6a55;
   --ink: #1a0f0e;
-  --muted: #5c4442;
-  --accent: #b4141b;
-  --signal: #e1251b;
+  --muted: #5a4538;
+  --accent: #9c4a1a;
+  --signal: #b4551f;
   --on-signal: #ffffff;
-  --cast: #e1251b;
+  --cast: #d9733b;
   --drop: #1a0f0e;
-  --sun: #ee3b2f;
+  --sun: #ee9a5c;
   --danger: #9b1c1c;
   --grain-opacity: 0.04;
   color-scheme: light;
@@ -34,19 +34,19 @@
 .dark,
 .night,
 :root:not(.dark) .dusk {
-  --bg: #140708;
-  --surface: #200c0d;
-  --surface-2: #2c1112;
-  --line: #4a2022;
-  --line-strong: #a07873;
-  --ink: #fff4f0;
-  --muted: #d8b8b2;
-  --accent: #ff4a3d;
-  --signal: #ff4a3d;
-  --on-signal: #140708;
-  --cast: #c71f16;
-  --drop: #c71f16;
-  --sun: #a3141a;
+  --bg: #17100b;
+  --surface: #241810;
+  --surface-2: #302016;
+  --line: #4a3322;
+  --line-strong: #a08060;
+  --ink: #fff4ea;
+  --muted: #d9c0a8;
+  --accent: #f2a066;
+  --signal: #f2a066;
+  --on-signal: #17100b;
+  --cast: #a9521f;
+  --drop: #a9521f;
+  --sun: #b8602e;
   --danger: #ff9c85;
   --grain-opacity: 0.07;
   color-scheme: dark;
