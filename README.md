@@ -44,7 +44,8 @@ src/
 
 - **Détail projet** : page dédiée `/projects/:slug` (partageable, indexable) plutôt qu'une modale.
 - **Mode sombre** : classe `.dark` sur `<html>`, posée par un script inline avant le rendu (pas de flash). Suit le système tant que vous n'avez pas cliqué sur le bouton.
-- **Animations** : un seul moment orchestré (le panneau de code du hero), plus des animations liées à une action (filtres, menu mobile, ligne du parcours). `prefers-reduced-motion` est respecté via `MotionConfig`.
+- **Design et animations** : voir `DESIGN.md` (direction « Le Grand Livre », tokens, mouvement). Transitions de page via l’API View Transitions (`<Link viewTransition>`, d’où le routeur `createBrowserRouter` défini dans `App.tsx`). Tout est coupé sous `prefers-reduced-motion`.
+- **Couvertures** : tant qu’un projet garde `placeholder.svg`, une couverture SVG est générée (teinte de catégorie, motif tiré du slug, initiales). Champs optionnels de `Project` : `status`, `highlights`, `metrics`, `featured`, `accent`.
 - **Formulaire** : envoi via Formspree, champ piège (honeypot) contre le spam. Sans `VITE_FORMSPREE_ID`, le formulaire affiche l'erreur d'envoi.
 
 ## SEO : limite actuelle

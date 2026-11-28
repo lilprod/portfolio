@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+/** Conteneur : 1440 px max, gouttières 16 / 24 / 40 px */
 export function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>
+  return <div className={`mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>
 }

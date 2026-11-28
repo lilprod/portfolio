@@ -1,51 +1,64 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
-@import "@fontsource/fira-code/400.css";
-@import "@fontsource/fira-code/500.css";
+@import "@fontsource-variable/archivo/wdth.css";
 
-/* Le mode sombre s'active avec la classe .dark sur <html> */
+/* Le mode sombre s'active avec la classe .dark sur <html> (script inline de index.html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palette : papier vert-gris (clair) / encre vert profond (sombre),
-   accent ambre. Le texte d'accent passe au vert profond en mode clair
-   pour garder un contraste suffisant. */
+/* Direction « Le Grand Livre » : encre indigo + accent souci. Voir DESIGN.md.
+   --accent sert au texte et aux traits ; --signal aux fonds (boutons, sélection). */
 :root {
-  --bg: #f4f6f2;
+  --bg: #f5f5fa;
   --surface: #ffffff;
-  --ink: #10221d;
-  --muted: #4f625c;
-  --line: #d5dcd6;
-  --accent: #0b6b55;
+  --surface-2: #ececf6;
+  --line: #dadaea;
+  --line-strong: #8487b3;
+  --ink: #15173d;
+  --muted: #4d5079;
+  --accent: #8f5200;
+  --signal: #ffb547;
+  --on-signal: #14122b;
+  --danger: #b42318;
+  --grain-opacity: 0.035;
+  color-scheme: light;
 }
 
 .dark {
-  --bg: #0c1b18;
-  --surface: #132621;
-  --ink: #eaf1ec;
-  --muted: #9db2aa;
-  --line: #24403a;
-  --accent: #f2b23a;
+  --bg: #0e1030;
+  --surface: #161a42;
+  --surface-2: #1e2356;
+  --line: #2b3170;
+  --line-strong: #6a71b8;
+  --ink: #f1eef9;
+  --muted: #aeb0d3;
+  --accent: #ffb547;
+  --signal: #ffb547;
+  --on-signal: #14122b;
+  --danger: #ff8f7a;
+  --grain-opacity: 0.06;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  /* Ambre fixe pour les fonds (boutons, pastilles) */
-  --color-signal: #f2b23a;
-  --color-on-signal: #10221d;
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-danger: var(--danger);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -56,25 +69,166 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  /* Grain : texture statique, sous le contenu */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.6 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
   ::selection {
-    background: #f2b23a;
-    color: #10221d;
+    background: var(--signal);
+    color: var(--on-signal);
   }
 }
 
-/* Fond du hero : lignes de grand livre, estompées vers les bords */
-.ledger-bg {
-  background-image:
-    linear-gradient(to bottom, transparent calc(100% - 1px), var(--line) 0),
-    linear-gradient(to right, transparent calc(100% - 1px), var(--line) 0);
-  background-size: 100% 2.5rem, 7rem 100%;
-  -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000, transparent 75%);
-  mask-image: radial-gradient(ellipse at 30% 40%, #000, transparent 75%);
+@layer components {
+  /* Display : Archivo très condensé, le nom devient image */
+  .type-display {
+    font-weight: 800;
+    font-stretch: 68%;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+  }
+  .type-h1 {
+    font-weight: 750;
+    font-stretch: 72%;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+  .type-h2 {
+    font-weight: 750;
+    font-stretch: 75%;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+  .type-h3 {
+    font-weight: 650;
+    font-stretch: 90%;
+    line-height: 1.2;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Réglure de grand livre, estompée vers les bords */
+  .ledger-rules {
+    background-image:
+      linear-gradient(to bottom, transparent calc(100% - 1px), var(--line) 0),
+      linear-gradient(to right, transparent calc(100% - 1px), color-mix(in srgb, var(--line) 60%, transparent) 0);
+    background-size: 100% 2.5rem, 12.5% 100%;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, #000 20%, transparent 75%);
+  }
+
+  /* Lueur qui suit le pointeur (variables --mx / --my posées en JS) */
+  .spotlight {
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--signal) 22%, transparent),
+      transparent 70%
+    );
+  }
+
+  /* Lien souligné qui se trace au survol */
+  .link-ink {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .link-ink:hover,
+  .link-ink:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ——— Immersion : hero ——— */
+@layer components {
+  /* Plan du fond : grande grille de colonnes, plus lente que la réglure */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
+    background-size: 8.333% 100%, 100% 10rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+  }
+  /* Lueur : indigo clair + une pointe de souci, très diffuse */
+  .hero-glow {
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, #6b72ff 34%, transparent),
+      color-mix(in srgb, var(--signal) 10%, transparent) 55%,
+      transparent
+    );
+    opacity: 0.55;
+  }
+  :root:not(.dark) .hero-glow {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, #8a90ff 30%, transparent),
+      color-mix(in srgb, var(--signal) 18%, transparent) 55%,
+      transparent
+    );
+    opacity: 0.7;
+  }
+}
+
+/* ——— Transitions de page (View Transitions API, via <Link viewTransition>) ——— */
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(root) {
+  animation: vt-out 0.25s ease both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

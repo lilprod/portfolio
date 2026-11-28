@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type JSX } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { profile } from '../../data/profile'
 import { useI18n, type Dictionary } from '../../i18n'
 import { Button } from '../ui/Button'
-import { GithubIcon, LinkedinIcon, MailIcon, PinIcon } from '../ui/icons'
+import { ArrowUpRightIcon, GithubIcon, LinkedinIcon, MailIcon, PinIcon } from '../ui/icons'
 import { Section } from '../ui/Section'
 
 const makeSchema = (t: Dictionary) =>
@@ -20,7 +20,7 @@ type FormValues = z.infer<ReturnType<typeof makeSchema>>
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const field =
-  'mt-1.5 w-full rounded-md border border-line bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted aria-[invalid=true]:border-red-500'
+  'mt-2 block w-full rounded-[2px] border border-line-strong bg-bg px-3.5 py-3 text-base text-ink transition-colors placeholder:text-muted hover:border-ink focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-[invalid=true]:border-danger'
 
 const formId: string | undefined = import.meta.env.VITE_FORMSPREE_ID
 
@@ -68,126 +68,142 @@ export function Contact() {
     }
   }
 
+  const fieldBlock = (
+    id: 'name' | 'email' | 'message',
+    label: string,
+    input: JSX.Element,
+  ) => (
+    <div>
+      <label htmlFor={id} className="text-sm font-semibold">
+        {label}
+      </label>
+      {input}
+      {errors[id] && (
+        <p id={`${id}-error`} className="mt-2 text-sm text-danger">
+          {errors[id]?.message}
+        </p>
+      )}
+    </div>
+  )
+
   return (
-    <Section id="contact" title={t.contact.title} intro={t.contact.intro}>
-      <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-        {!formId ? (
-          <p className="max-w-xl">
-            {t.contact.unavailable}{' '}
-            <a href={`mailto:${profile.email}`} className="font-medium text-accent underline">
-              {profile.email}
-            </a>
+    <Section id="contact" title={t.contact.title}>
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <p className="max-w-[30ch] text-pretty text-[1.3125rem] font-medium leading-[1.45] [font-stretch:92%] sm:text-[1.625rem]">
+            {t.contact.lead}
           </p>
-        ) : (
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="max-w-xl space-y-5">
-          <div>
-            <label htmlFor="name" className="text-sm font-medium">
-              {t.contact.name}
-            </label>
-            <input
-              id="name"
-              type="text"
-              autoComplete="name"
-              aria-invalid={!!errors.name}
-              aria-describedby={errors.name ? 'name-error' : undefined}
-              className={field}
-              {...register('name')}
-            />
-            {errors.name && (
-              <p id="name-error" className="mt-1.5 text-sm text-red-600 dark:text-red-400">
-                {errors.name.message}
-              </p>
-            )}
-          </div>
+          <a
+            href={`mailto:${profile.email}`}
+            className="group mt-8 inline-flex max-w-full items-center gap-2 break-all text-[clamp(1.125rem,4.6vw,1.75rem)] font-semibold text-accent"
+          >
+            <span className="link-ink">{profile.email}</span>
+            <ArrowUpRightIcon className="size-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
 
-          <div>
-            <label htmlFor="email" className="text-sm font-medium">
-              {t.contact.email}
-            </label>
-            <input
-              id="email"
-              type="email"
-              autoComplete="email"
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? 'email-error' : undefined}
-              className={field}
-              {...register('email')}
-            />
-            {errors.email && (
-              <p id="email-error" className="mt-1.5 text-sm text-red-600 dark:text-red-400">
-                {errors.email.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="message" className="text-sm font-medium">
-              {t.contact.message}
-            </label>
-            <textarea
-              id="message"
-              rows={6}
-              aria-invalid={!!errors.message}
-              aria-describedby={errors.message ? 'message-error' : undefined}
-              className={field}
-              {...register('message')}
-            />
-            {errors.message && (
-              <p id="message-error" className="mt-1.5 text-sm text-red-600 dark:text-red-400">
-                {errors.message.message}
-              </p>
-            )}
-          </div>
-
-          {/* Honeypot : invisible pour les humains */}
-          <div aria-hidden="true" className="absolute -left-[9999px]">
-            <label htmlFor="website">Website</label>
-            <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
-          </div>
-
-          <Button type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? t.contact.sending : t.contact.send}
-          </Button>
-
-          <p role="status" aria-live="polite" className="min-h-6 text-sm">
-            {status === 'sent' && <span className="text-accent">{t.contact.sent}</span>}
-            {status === 'error' && <span className="text-red-600 dark:text-red-400">{t.contact.failed}</span>}
-          </p>
-        </form>
-        )}
-
-        <div>
-          <h3 className="text-lg font-semibold tracking-tight">{t.contact.direct}</h3>
-          <ul className="mt-4 space-y-3">
-            <li>
-              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-3 hover:text-accent">
-                <MailIcon /> {profile.email}
-              </a>
-            </li>
-            <li className="inline-flex items-center gap-3">
+          <h3 className="sr-only">{t.contact.direct}</h3>
+          <ul className="mt-10 border-t border-line">
+            <li className="flex items-center gap-3 border-b border-line py-4 text-muted">
               <PinIcon /> {profile.location}
             </li>
-            <li>
+            <li className="border-b border-line">
               <a
                 href={profile.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 hover:text-accent"
+                className="flex items-center gap-3 py-4 transition-colors hover:text-accent"
               >
                 <GithubIcon /> GitHub
+                <ArrowUpRightIcon className="ml-auto size-4 text-muted" />
               </a>
             </li>
-            <li>
+            <li className="border-b border-line">
               <a
                 href={profile.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 hover:text-accent"
+                className="flex items-center gap-3 py-4 transition-colors hover:text-accent"
               >
                 <LinkedinIcon /> LinkedIn
+                <ArrowUpRightIcon className="ml-auto size-4 text-muted" />
               </a>
             </li>
           </ul>
+        </div>
+
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="rounded-[2px] border border-line bg-surface p-5 sm:p-8">
+            <h3 className="type-h3 flex items-center gap-2.5 text-[1.3125rem]">
+              <MailIcon /> {t.contact.write}
+            </h3>
+            {!formId ? (
+              <p className="mt-4 text-muted">
+                {t.contact.unavailable}{' '}
+                <a href={`mailto:${profile.email}`} className="font-semibold text-accent underline underline-offset-4">
+                  {profile.email}
+                </a>
+              </p>
+            ) : (
+              <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative mt-6 space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {fieldBlock(
+                    'name',
+                    t.contact.name,
+                    <input
+                      id="name"
+                      type="text"
+                      autoComplete="name"
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
+                      className={field}
+                      {...register('name')}
+                    />,
+                  )}
+                  {fieldBlock(
+                    'email',
+                    t.contact.email,
+                    <input
+                      id="email"
+                      type="email"
+                      autoComplete="email"
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
+                      className={field}
+                      {...register('email')}
+                    />,
+                  )}
+                </div>
+                {fieldBlock(
+                  'message',
+                  t.contact.message,
+                  <textarea
+                    id="message"
+                    rows={6}
+                    aria-invalid={!!errors.message}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
+                    className={`${field} resize-y`}
+                    {...register('message')}
+                  />,
+                )}
+
+                {/* Honeypot : invisible pour les humains */}
+                <div aria-hidden="true" className="absolute -left-[9999px] top-0">
+                  <label htmlFor="website">Website</label>
+                  <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+                  <Button type="submit" disabled={status === 'sending'} className="w-full sm:w-auto">
+                    {status === 'sending' ? t.contact.sending : t.contact.send}
+                  </Button>
+                  <p role="status" aria-live="polite" className="text-sm">
+                    {status === 'sent' && <span className="text-accent">{t.contact.sent}</span>}
+                    {status === 'error' && <span className="text-danger">{t.contact.failed}</span>}
+                  </p>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </Section>

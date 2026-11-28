@@ -24,7 +24,19 @@ export interface Project {
   links: { github?: string; demo?: string }
   /** Projet sous NDA : pas de code ni de démo publics */
   confidential?: boolean
+  /** État du projet, affiché sur la carte et la page détail */
+  status?: ProjectStatus
+  /** Points clés (puces) affichés sur la page détail */
+  highlights?: Localized[]
+  /** Chiffres clés : { value: '3', label: L('hubs temps réel', 'real-time hubs') } */
+  metrics?: { value: string; label: Localized }[]
+  /** Mis en avant : carte en double largeur */
+  featured?: boolean
+  /** Couleur de motif de la couverture générée (hex), remplace la teinte de catégorie */
+  accent?: string
 }
+
+export type ProjectStatus = 'live' | 'in-progress' | 'done'
 
 export interface ExperienceItem {
   id: string

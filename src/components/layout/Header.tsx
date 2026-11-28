@@ -1,7 +1,6 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { profile } from '../../data/profile'
 import { useI18n } from '../../i18n'
 import { Container } from '../ui/Container'
 import { CloseIcon, MenuIcon } from '../ui/icons'
@@ -15,35 +14,111 @@ const links = [
   { key: 'contact', hash: '#contact' },
 ] as const
 
+type Key = (typeof links)[number]['key']
+
+/** Section visible à l'écran (page d'accueil uniquement) */
+function useActiveSection(enabled: boolean) {
+  const [active, setActive] = useState<Key | null>(null)
+  useEffect(() => {
+    if (!enabled) {
+      setActive(null)
+      return
+    }
+    const els = links.map((l) => document.getElementById(l.key)).filter(Boolean) as HTMLElement[]
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id as Key)
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    els.forEach((el) => observer.observe(el))
+    const onScroll = () => window.scrollY < 200 && setActive(null)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [enabled])
+  return active
+}
+
 export function Header() {
   const { t } = useI18n()
+  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const active = useActiveSection(pathname === '/')
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Menu mobile : Échap pour fermer, pas de défilement derrière
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
-      <Container className="flex h-16 items-center justify-between">
-        <Link to="/" className="font-semibold tracking-tight" onClick={() => setOpen(false)}>
-          {profile.name}
+    <header
+      className={`site-header sticky top-0 z-40 border-b bg-bg transition-colors duration-300 ${
+        scrolled || open ? 'border-line' : 'border-transparent'
+      }`}
+    >
+      <Container className="flex h-16 items-center justify-between gap-4">
+        <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)} aria-label={t.a11y.home}>
+          <span
+            aria-hidden="true"
+            className="grid size-9 place-items-center rounded-[2px] bg-signal text-[0.9375rem] font-extrabold text-on-signal [font-stretch:75%]"
+          >
+            PK
+          </span>
+          <span className="font-semibold leading-tight [font-stretch:85%]">
+            Prodige <span className="hidden min-[360px]:inline">Kossigan</span>
+          </span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.key}
-              to={{ pathname: '/', hash: link.hash }}
-              className="text-sm text-muted transition-colors hover:text-ink"
-            >
-              {t.nav[link.key]}
-            </Link>
-          ))}
+        <nav aria-label={t.a11y.mainNav} className="hidden items-center gap-1 md:flex">
+          {links.map((link) => {
+            const isActive = active === link.key
+            return (
+              <Link
+                key={link.key}
+                to={{ pathname: '/', hash: link.hash }}
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative px-3 py-2 text-[0.9375rem] transition-colors ${
+                  isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                }`}
+              >
+                {t.nav[link.key]}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-mark"
+                    aria-hidden="true"
+                    className="absolute inset-x-3 -bottom-px h-[2px] bg-accent"
+                    transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+                  />
+                )}
+              </Link>
+            )
+          })}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center">
           <LangToggle />
           <ThemeToggle />
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-md md:hidden"
+            className="grid size-11 place-items-center rounded-[2px] text-ink md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
@@ -58,23 +133,30 @@ export function Header() {
         {open && (
           <motion.nav
             id="mobile-nav"
-            aria-label="Navigation mobile"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            aria-label={t.a11y.mobileNav}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-line md:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-bg md:hidden"
           >
-            <Container className="flex flex-col py-2">
-              {links.map((link) => (
-                <Link
+            <Container className="flex flex-col pb-10 pt-4">
+              {links.map((link, i) => (
+                <motion.div
                   key={link.key}
-                  to={{ pathname: '/', hash: link.hash }}
-                  onClick={() => setOpen(false)}
-                  className="py-3 text-base text-ink"
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.04 * i, duration: 0.25 }}
+                  className="border-b border-line"
                 >
-                  {t.nav[link.key]}
-                </Link>
+                  <Link
+                    to={{ pathname: '/', hash: link.hash }}
+                    onClick={() => setOpen(false)}
+                    className="type-h2 block py-5 text-[2.75rem] text-ink"
+                  >
+                    {t.nav[link.key]}
+                  </Link>
+                </motion.div>
               ))}
             </Container>
           </motion.nav>
