@@ -1,51 +1,83 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
-@import "@fontsource/fira-code/400.css";
-@import "@fontsource/fira-code/500.css";
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
 
-/* Le mode sombre s'active avec la classe .dark sur <html> */
+/* Le mode sombre s'active avec la classe .dark sur <html> (script inline de index.html) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palette : papier vert-gris (clair) / encre vert profond (sombre),
-   accent ambre. Le texte d'accent passe au vert profond en mode clair
-   pour garder un contraste suffisant. */
-:root {
-  --bg: #f4f6f2;
-  --surface: #ffffff;
-  --ink: #10221d;
-  --muted: #4f625c;
-  --line: #d5dcd6;
-  --accent: #0b6b55;
+/*
+ * Direction « Topologie » : le site est un système en production. Voir DESIGN.md.
+ * Neutres nets (blanc, gris presque sans teinte, encre précise) + un seul accent : un orange lumineux,
+ * qui est la lumière des requêtes. Jour : blanc. Nuit : quasi-noir à peine chaud.
+ * .inverse inverse localement le jeu (Contact + pied de page).
+ * .night impose la nuit quel que soit le thème (visionneuse de captures).
+ */
+:root,
+.dark .inverse {
+  --bg: #ffffff;
+  --surface: #f6f6f5;
+  --surface-2: #efefed;
+  --line: #e7e7e5;
+  --line-strong: #8d8d8a;
+  --ink: #1c1c1b;
+  --muted: #62625f;
+  --accent: #b4500b;
+  --signal: #1c1c1b;
+  --on-signal: #ffffff;
+  --glow: #ff9a3d;
+  --glow-deep: #f07a1f;
+  --glow-soft: #ffe3c7;
+  --grid-dot: rgb(28 28 27 / 0.12);
+  --danger: #b42318;
+  color-scheme: light;
 }
 
-.dark {
-  --bg: #0c1b18;
-  --surface: #132621;
-  --ink: #eaf1ec;
-  --muted: #9db2aa;
-  --line: #24403a;
-  --accent: #f2b23a;
+.dark,
+.night,
+:root:not(.dark) .inverse {
+  --bg: #0b0a09;
+  --surface: #151413;
+  --surface-2: #1d1c1a;
+  --line: #272624;
+  --line-strong: #73716d;
+  --ink: #ededec;
+  --muted: #a3a19d;
+  --accent: #ffad66;
+  --signal: #ededec;
+  --on-signal: #0b0a09;
+  --glow: #ff9a3d;
+  --glow-deep: #e8711c;
+  --glow-soft: #3a2414;
+  --grid-dot: rgb(237 237 236 / 0.1);
+  --danger: #ff8a7a;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  /* Ambre fixe pour les fonds (boutons, pastilles) */
-  --color-signal: #f2b23a;
-  --color-on-signal: #10221d;
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-glow: var(--glow);
+  --color-glow-deep: var(--glow-deep);
+  --color-glow-soft: var(--glow-soft);
+  --color-danger: var(--danger);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -56,25 +88,237 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .inverse {
+    background: var(--bg);
+    color: var(--ink);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
     border-radius: 4px;
   }
   ::selection {
-    background: #f2b23a;
-    color: #10221d;
+    background: var(--glow);
+    color: #1c1c1b;
   }
 }
 
-/* Fond du hero : lignes de grand livre, estompées vers les bords */
-.ledger-bg {
-  background-image:
-    linear-gradient(to bottom, transparent calc(100% - 1px), var(--line) 0),
-    linear-gradient(to right, transparent calc(100% - 1px), var(--line) 0);
-  background-size: 100% 2.5rem, 7rem 100%;
-  -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000, transparent 75%);
-  mask-image: radial-gradient(ellipse at 30% 40%, #000, transparent 75%);
+@layer components {
+  /* Display : Geist au plus serré ; le nom est une pièce d'ingénierie, net et dense */
+  .type-display {
+    font-weight: 640;
+    line-height: 0.86;
+    letter-spacing: -0.065em;
+  }
+  .type-h1 {
+    font-weight: 620;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+  .type-h2 {
+    font-weight: 620;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+  .type-h3 {
+    font-weight: 580;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Trame de points : le plan de travail d'un schéma d'architecture */
+  .dot-grid {
+    background-image: radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  /* Trame sur une planche de projet (quelle que soit sa couleur) */
+  .dot-grid-board {
+    background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.14) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  .dot-grid-board-dark {
+    background-image: radial-gradient(circle at 1px 1px, rgb(28 28 27 / 0.12) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* Halo : la lumière orange, jamais un aplat. Dégradé radial d'une seule teinte, statique. */
+  .halo {
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 34%, transparent), color-mix(in srgb, var(--glow) 10%, transparent) 55%, transparent);
+  }
+
+  /* Lien souligné qui se trace au survol */
+  .link-ink {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .link-ink:hover,
+  .link-ink:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Touche de clavier (⌘K, Échap) */
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.375rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ——— Transitions de page (View Transitions API, via <Link viewTransition>) ——— */
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+::view-transition-old(root) {
+  animation: vt-out 0.3s ease both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.5s cubic-bezier(0.2, 0.75, 0.15, 1) 0.08s both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ——— Topologie du hero ——— */
+.edge-boot {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: edge-draw 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) var(--delay, 0ms) forwards;
+}
+@keyframes edge-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.topo-boot > * {
+  animation: node-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--boot, 80ms);
+}
+.topo-boot > :nth-child(2) {
+  animation-delay: calc(var(--boot, 80ms) + 70ms);
+}
+.topo-boot > :nth-child(3) {
+  animation-delay: calc(var(--boot, 80ms) + 140ms);
+}
+.topo-boot > :nth-child(4) {
+  animation-delay: calc(var(--boot, 80ms) + 210ms);
+}
+@keyframes node-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.topo-node:hover {
+  border-color: var(--line-strong);
+}
+.topo-node[data-hit] {
+  border-color: var(--glow-deep);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--glow) 20%, transparent),
+    0 0 28px color-mix(in srgb, var(--glow) 38%, transparent);
+}
+.topo-node[data-hit] .topo-dot {
+  background: var(--glow);
+}
+.log-line:first-child {
+  animation: log-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ——— Architecture d'une carte : le paquet parcourt le bus au survol ——— */
+.group:hover .arch-packet,
+.group:focus-within .arch-packet {
+  animation: arch-run 1.1s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+@keyframes arch-run {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(100% - 7px));
+  }
+}
+.arch-packet-y {
+  animation: arch-run-y 3.2s cubic-bezier(0.5, 0, 0.3, 1) 0.6s infinite both;
+}
+@keyframes arch-run-y {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(calc(100% - 7px));
+  }
+}
+.arch-packet-loop {
+  animation: arch-run 1.6s cubic-bezier(0.5, 0, 0.3, 1) 0.4s infinite both;
 }

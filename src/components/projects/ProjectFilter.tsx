@@ -3,11 +3,12 @@ import type { Category } from '../../types'
 
 interface Props {
   categories: Category[]
+  counts: Record<string, number>
   active: Category | 'all'
   onChange: (value: Category | 'all') => void
 }
 
-export function ProjectFilter({ categories, active, onChange }: Props) {
+export function ProjectFilter({ categories, counts, active, onChange }: Props) {
   const { t } = useI18n()
   const options: (Category | 'all')[] = ['all', ...categories]
 
@@ -21,13 +22,12 @@ export function ProjectFilter({ categories, active, onChange }: Props) {
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option)}
-            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-              selected
-                ? 'border-signal bg-signal text-on-signal'
-                : 'border-line text-muted hover:border-accent hover:text-ink'
+            className={`inline-flex h-10 items-center gap-2.5 rounded-full border px-4 text-[0.9375rem] font-medium transition-[background-color,color,border-color,transform] duration-200 active:scale-95 ${
+              selected ? 'border-ink bg-ink text-bg' : 'border-line text-ink hover:border-line-strong hover:bg-surface'
             }`}
           >
             {option === 'all' ? t.projects.all : t.categories[option]}
+            <span className={`num text-sm ${selected ? 'opacity-75' : 'text-muted'}`}>{counts[option]}</span>
           </button>
         )
       })}

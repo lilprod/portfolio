@@ -65,3 +65,40 @@ export const PinIcon = () => (
     <circle cx="12" cy="10" r="3" />
   </Svg>
 )
+export const ArrowUpRightIcon = ({ className = '' }: { className?: string }) => (
+  <Svg className={className}>
+    <path d="M7 17 17 7M8 7h9v9" />
+  </Svg>
+)
+export const ArrowLeftIcon = ({ className = '' }: { className?: string }) => (
+  <Svg className={className}>
+    <path d="M19 12H5M11 18l-6-6 6-6" />
+  </Svg>
+)
+export const ArrowDownIcon = ({ className = '' }: { className?: string }) => (
+  <Svg className={className}>
+    <path d="M12 5v14M6 13l6 6 6-6" />
+  </Svg>
+)
+export const ArrowUpIcon = ({ className = '' }: { className?: string }) => (
+  <Svg className={className}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </Svg>
+)
+export const CheckIcon = ({ className = '' }: { className?: string }) => (
+  <Svg className={className}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Svg>
+)
+export const LockIcon = ({ className = '' }: { className?: string }) => (
+  <Svg className={className}>
+    <rect x="4.5" y="10.5" width="15" height="10" rx="1.5" />
+    <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+  </Svg>
+)
+export const SearchIcon = ({ className = '' }: { className?: string }) => (
+  <Svg className={className}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </Svg>
+)
