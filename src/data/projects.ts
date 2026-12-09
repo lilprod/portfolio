@@ -259,7 +259,14 @@ export const projects: Project[] = [
       { value: '52', label: L('contrôleurs d’API', 'API controllers') },
     ],
     stack: ['Laravel', 'PostgreSQL', 'Sanctum', 'React', 'TypeScript', 'Tailwind', 'IndexedDB', 'OpenAPI'],
-    cover: cover('Aperçu de Pressing Manager', 'Pressing Manager preview'),
+    cover: { src: '/projects/gestion-pressing-multi-agences/01-tableau-de-bord.webp', alt: L('Tableau de bord multi-agences : chiffre d’affaires encaissé en FCFA, pipeline atelier, comparaison des agences et impayés', 'Multi-branch dashboard: collected revenue in FCFA, workshop pipeline, branch comparison and outstanding invoices') },
+    media: [
+      { type: 'image', src: '/projects/gestion-pressing-multi-agences/03-nouveau-depot.webp', alt: L('Création d’un dépôt au comptoir : client, vêtements ajoutés au ticket et total en FCFA', 'Counter drop-off: customer, garments added to the ticket and FCFA total') },
+      { type: 'image', src: '/projects/gestion-pressing-multi-agences/07-mobile-atelier.webp', alt: L('Atelier en affichage mobile : filtres, capacité et cartes de commandes', 'Mobile workshop view: filters, capacity and order cards') },
+      { type: 'image', src: '/projects/gestion-pressing-multi-agences/04-atelier-kanban.webp', alt: L('Tableau d’atelier en colonnes avec la capacité de l’atelier', 'Workshop board in columns with workshop capacity') },
+      { type: 'image', src: '/projects/gestion-pressing-multi-agences/05-caisse.webp', alt: L('Centre de caisse : solde théorique, encaissements espèces et mouvements manuels', 'Cash centre: theoretical balance, cash receipts and manual movements') },
+      { type: 'image', src: '/projects/gestion-pressing-multi-agences/06-console-superadmin.webp', alt: L('Console plateforme : pressings hébergés, activité et état des licences', 'Platform console: hosted businesses, activity and licence status') },
+    ],
     links: { github: 'https://github.com/lilprod/pressing_manager' },
   },
   {
