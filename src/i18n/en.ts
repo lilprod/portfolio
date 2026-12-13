@@ -45,7 +45,7 @@ export const en: typeof fr = {
     close: 'to close',
   },
   arch: { client: 'Client', api: 'API', data: 'Data', tooling: 'Tooling', title: 'Architecture' },
-  about: { title: 'About', skills: 'Skills', cv: 'Download my CV', based: 'Based in' },
+  about: { title: 'About', skills: 'Skills', cv: 'Download my CV', based: 'Based in', portraitAlt: 'Black-and-white portrait of Prodige Kossigan' },
   projects: {
     title: 'Projects',
     intro: 'A selection of my work. Company projects are presented as case studies.',
