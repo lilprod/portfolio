@@ -64,7 +64,7 @@ export function About() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button href={profile.cvUrl} download variant="outline">
+            <Button href={l(profile.cvUrl)} download variant="outline">
               {t.about.cv}
             </Button>
             <p className="text-muted">

@@ -108,7 +108,7 @@ export function CommandPalette() {
         keywords: 'resume curriculum pdf',
         run: () => {
           const a = document.createElement('a')
-          a.href = profile.cvUrl
+          a.href = l(profile.cvUrl)
           a.download = ''
           a.click()
         },
