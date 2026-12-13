@@ -71,6 +71,23 @@ export function About() {
               {t.about.based} <span className="font-medium text-ink">{profile.location}</span>
             </p>
           </div>
+          <figure className="mt-10 max-w-sm overflow-hidden rounded-2xl border border-line bg-surface">
+            <img
+              src="/about/portrait-480.webp"
+              srcSet="/about/portrait-480.webp 480w, /about/portrait.webp 704w"
+              sizes="24rem"
+              width={704}
+              height={880}
+              loading="lazy"
+              decoding="async"
+              alt={t.about.portraitAlt}
+              className="aspect-[4/5] h-auto w-full object-cover"
+            />
+            <figcaption className="border-t border-line px-5 py-4">
+              <span className="block font-medium text-ink">{profile.name}</span>
+              <span className="mt-0.5 block text-[0.9375rem] text-muted">{l(profile.title)}</span>
+            </figcaption>
+          </figure>
         </div>
 
         {/* Compétences : en texte courant, regroupées par domaine */}

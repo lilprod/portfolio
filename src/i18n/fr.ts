@@ -43,7 +43,7 @@ export const fr = {
     close: 'pour fermer',
   },
   arch: { client: 'Client', api: 'API', data: 'Données', tooling: 'Outillage', title: 'Architecture' },
-  about: { title: 'À propos', skills: 'Compétences', cv: 'Télécharger mon CV', based: 'Basé à' },
+  about: { title: 'À propos', skills: 'Compétences', cv: 'Télécharger mon CV', based: 'Basé à', portraitAlt: 'Portrait de Prodige Kossigan en noir et blanc' },
   projects: {
     title: 'Projets',
     intro: 'Une sélection de réalisations. Les projets d’entreprise sont présentés sous forme d’études de cas.',
