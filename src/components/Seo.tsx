@@ -29,7 +29,7 @@ function upsertCanonical(href: string) {
 }
 
 /** Met à jour <title> et les meta à chaque page (rendu côté client). */
-export function Seo({ title, description, path = '/', image = '/og-image.png' }: Props) {
+export function Seo({ title, description, path = '/', image = '/og-image.png?v=2' }: Props) {
   useEffect(() => {
     const url = new URL(path, profile.siteUrl).toString()
     const img = new URL(image, profile.siteUrl).toString()
