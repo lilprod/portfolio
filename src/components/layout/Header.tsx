@@ -77,13 +77,17 @@ export function Header() {
     >
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)} aria-label={t.a11y.home}>
-          {/* Monogramme : un nœud du schéma, avec son point de signal */}
-          <span
-            aria-hidden="true"
-            className="relative grid size-9 place-items-center rounded-[10px] bg-ink text-[0.875rem] font-semibold tracking-[-0.04em] text-bg"
-          >
-            PK
-            <span className="absolute -right-[3px] -top-[3px] size-2 rounded-full border-2 border-bg bg-glow transition-transform duration-300 group-hover:scale-125" />
+          {/* Portrait : un nœud du schéma, avec son point de signal */}
+          <span aria-hidden="true" className="relative block size-9 shrink-0">
+            <img
+              src="/about/avatar.webp"
+              alt=""
+              width={96}
+              height={96}
+              decoding="async"
+              className="size-9 rounded-full object-cover ring-1 ring-line"
+            />
+            <span className="absolute -right-[1px] -top-[1px] size-2.5 rounded-full border-2 border-bg bg-glow transition-transform duration-300 group-hover:scale-125" />
           </span>
           <span className="text-[1.0625rem] font-semibold leading-tight tracking-[-0.02em]">
             Prodige <span className="hidden min-[360px]:inline">Kossigan</span>
