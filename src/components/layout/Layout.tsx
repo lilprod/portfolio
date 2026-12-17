@@ -6,6 +6,7 @@ import { Footer } from './Footer'
 import { Header } from './Header'
 import { CommandPalette } from './CommandPalette'
 import { ScrollRail } from './ScrollRail'
+import { ScrollTopButton } from './ScrollTopButton'
 
 // Avec l'API View Transitions, c'est elle qui anime le changement de page (voir index.css)
 const nativeTransitions = typeof document !== 'undefined' && 'startViewTransition' in document
@@ -61,6 +62,7 @@ export function Layout() {
       </main>
       <Footer />
       <ScrollRail />
+      <ScrollTopButton />
       <CommandPalette />
     </>
   )
