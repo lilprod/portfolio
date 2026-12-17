@@ -64,11 +64,11 @@ export function Studio() {
             style={edgeFade}
           >
             {reduce ? (
-              <img src="/studio/poster.webp" alt="" className="size-full object-cover object-bottom" />
+              <img src="/studio/poster.webp" alt="" className="size-full object-cover object-center" />
             ) : (
               <video
                 ref={video}
-                className="size-full object-cover object-bottom"
+                className="size-full object-cover object-center"
                 poster="/studio/poster.webp"
                 muted
                 loop
