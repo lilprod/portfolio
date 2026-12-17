@@ -6,7 +6,7 @@ const cover = (alt: string, altEn: string) => ({ src: '/projects/placeholder.svg
 export const projects: Project[] = [
   {
     slug: 'saas-gestion-hoteliere',
-    title: 'Hotel & Resort Management — SaaS multi-tenant',
+    title: L('Hotel & Resort Management — SaaS multi-tenant', 'Hotel & Resort Management — multi-tenant SaaS'),
     category: 'erp',
     year: 2026,
     status: 'in-progress',
@@ -51,7 +51,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'streetwear-africain-ecommerce',
-    title: 'Streetwear App — t-shirts personnalisés pagne',
+    title: L('Streetwear App — t-shirts personnalisés pagne', 'Streetwear App — custom wax-print T-shirts'),
     category: 'mobile',
     year: 2026,
     status: 'in-progress',
@@ -96,7 +96,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gestion-restaurant',
-    title: 'Gestion de restaurant — SaaS multi-restaurants',
+    title: L('Gestion de restaurant — SaaS multi-restaurants', 'Restaurant management — multi-restaurant SaaS'),
     category: 'erp',
     year: 2026,
     status: 'in-progress',
@@ -140,7 +140,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'saas-rh',
-    title: 'RH Manager — SaaS RH multi-tenant',
+    title: L('RH Manager — SaaS RH multi-tenant', 'RH Manager — multi-tenant HR SaaS'),
     category: 'erp',
     year: 2026,
     status: 'in-progress',
@@ -183,7 +183,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gestion-boutique-pagnes',
-    title: 'Pagnes de Lomé — SaaS de gestion de boutique',
+    title: L('Pagnes de Lomé — SaaS de gestion de boutique', 'Pagnes de Lomé — fabric shop management SaaS'),
     category: 'web',
     year: 2026,
     status: 'in-progress',
@@ -226,7 +226,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gestion-pressing-multi-agences',
-    title: 'Pressing Manager — SaaS multi-pressings et multi-agences',
+    title: L('Pressing Manager — SaaS multi-pressings et multi-agences', 'Pressing Manager — multi-business, multi-branch dry-cleaning SaaS'),
     category: 'web',
     year: 2026,
     status: 'in-progress',
@@ -271,7 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'his-chu-campus',
-    title: 'HIS CHU Campus+ — système d’information hospitalier',
+    title: L('HIS CHU Campus+ — système d’information hospitalier', 'HIS CHU Campus+ — hospital information system'),
     category: 'web',
     year: 2026,
     status: 'in-progress',
@@ -317,7 +317,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fastbill-gestion-utilisateurs',
-    title: 'FastBill — facturation télécom des clients entreprises',
+    title: L('FastBill — facturation télécom des clients entreprises', 'FastBill — telecom billing for business customers'),
     category: 'erp',
     year: 2026,
     status: 'in-progress',
@@ -363,7 +363,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gestion-ecole',
-    title: 'Gestion d’école — SaaS multi-écoles',
+    title: L('Gestion d’école — SaaS multi-écoles', 'School management — multi-school SaaS'),
     category: 'erp',
     year: 2026,
     status: 'in-progress',
@@ -402,7 +402,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'import-reglements-erp',
-    title: 'Import de règlements vers l’ERP',
+    title: L('Import de règlements vers l’ERP', 'Payment import into the ERP'),
     category: 'erp',
     year: 2026,
     status: 'in-progress',

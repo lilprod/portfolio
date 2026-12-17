@@ -2,6 +2,7 @@ import type { Project } from '../../types'
 import { useI18n } from '../../i18n'
 import { flowOf } from '../../lib/architecture'
 import { hasRealCover, hash, paletteFor } from '../../lib/projectVisual'
+import { sizeOf } from '../../lib/imageSize'
 
 interface Props {
   project: Project
@@ -32,6 +33,7 @@ export function ProjectCover({ project, className = '', scale = 1, eager = false
       <img
         src={project.cover.src}
         alt={l(project.cover.alt)}
+        {...sizeOf(project.cover.src)}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         className={`h-full w-full object-cover object-top ${className}`}
@@ -135,7 +137,7 @@ export function ProjectCover({ project, className = '', scale = 1, eager = false
       {/* Pas de schéma possible (pile vide) : le nom du projet suffit */}
       {cols === 0 && (
         <text x={W / 2} y={H / 2} textAnchor="middle" fill={fg} style={{ fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: 56 }}>
-          {project.title}
+          {l(project.title)}
         </text>
       )}
     </svg>

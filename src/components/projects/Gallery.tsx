@@ -43,7 +43,7 @@ export function Gallery({ project, items }: { project: Project; items: MediaItem
                       src={item.src}
                       alt={item.alt}
                       onOrientation={(o) => setShapes((s) => (s[item.src] ? s : { ...s, [item.src]: o }))}
-                      className="max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                      className="h-auto max-h-full w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                     />
                   </span>
                 </span>

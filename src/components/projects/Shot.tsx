@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useI18n } from '../../i18n'
+import { sizeOf } from '../../lib/imageSize'
 import { paletteFor, screenshotsOf } from '../../lib/projectVisual'
 import type { Localized, Project } from '../../types'
 import { ProjectCover } from './ProjectCover'
@@ -31,12 +32,18 @@ interface ShotProps {
  */
 export function Shot({ src, alt, eager = false, className = '', onOrientation, frame }: ShotProps) {
   const { l } = useI18n()
-  const [orientation, setOrientation] = useState<Orientation>('unknown')
+  // Dimensions connues au build : la place et la forme du cadre sont réservées avant le chargement
+  const size = sizeOf(src)
+  const [orientation, setOrientation] = useState<Orientation>(() =>
+    size ? (size.height / size.width >= 1.6 ? 'portrait' : 'landscape') : 'unknown',
+  )
+  const [loaded, setLoaded] = useState(false)
   const ref = useRef<HTMLImageElement>(null)
 
   const detect = (img: HTMLImageElement) => {
     const o = orientationOf(img)
     setOrientation(o)
+    setLoaded(true)
     onOrientation?.(o)
   }
 
@@ -58,11 +65,13 @@ export function Shot({ src, alt, eager = false, className = '', onOrientation, f
       ref={ref}
       src={src}
       alt={l(alt)}
+      width={size?.width}
+      height={size?.height}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onLoad={(e) => detect(e.currentTarget)}
       className={`block border-[#1c1c1b] bg-[#1c1c1b] shadow-[0_1px_0_rgb(255_255_255/0.06)_inset,0_30px_60px_-24px_rgb(12_12_11/0.55),0_12px_24px_-12px_rgb(12_12_11/0.3)] transition-opacity duration-500 ${framing} ${
-        orientation === 'unknown' ? 'opacity-0' : 'opacity-100'
+        loaded ? 'opacity-100' : 'opacity-0'
       } ${className}`}
     />
   )

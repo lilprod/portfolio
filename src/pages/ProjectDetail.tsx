@@ -10,7 +10,7 @@ import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { ArrowLeftIcon, ArrowUpRightIcon, LockIcon } from '../components/ui/icons'
 import { projects } from '../data/projects'
-import { screenshotsOf } from '../lib/projectVisual'
+import { hasRealCover, screenshotsOf } from '../lib/projectVisual'
 import { useI18n } from '../i18n'
 import { NotFound } from './NotFound'
 
@@ -39,9 +39,10 @@ export default function ProjectDetail() {
   return (
     <article>
       <Seo
-        title={`${project.title} — ${t.categories[project.category]}`}
+        title={`${l(project.title)} — ${t.categories[project.category]}`}
         description={l(project.summary)}
         path={`/projects/${project.slug}`}
+        image={hasRealCover(project) ? `/og/${project.slug}.jpg` : undefined}
       />
 
       <Container className="pt-8 sm:pt-12">
@@ -56,7 +57,7 @@ export default function ProjectDetail() {
 
         <header className="mt-6 grid gap-10 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-8">
-            <h1 className="type-h1 text-balance text-[clamp(2.75rem,8.5vw,7rem)]">{project.title}</h1>
+            <h1 className="type-h1 text-balance text-[clamp(2.75rem,8.5vw,7rem)]">{l(project.title)}</h1>
             <p className="mt-7 max-w-[52ch] text-pretty text-[1.1875rem] leading-relaxed text-muted sm:text-[1.375rem]">
               {l(project.summary)}
             </p>
@@ -200,7 +201,7 @@ export default function ProjectDetail() {
             <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-14">
               <p className="text-muted">{t.projects.next}</p>
               <p className="type-h1 mt-3 text-balance text-[clamp(2rem,5.5vw,4.25rem)] transition-transform duration-500 group-hover:translate-x-2">
-                {next.title}
+                {l(next.title)}
               </p>
             </div>
             <div className="aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-72">

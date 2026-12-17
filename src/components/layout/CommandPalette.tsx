@@ -86,7 +86,7 @@ export function CommandPalette() {
       ...projects.map<Item>((p) => ({
         id: `p-${p.slug}`,
         group: 'projects',
-        label: p.title,
+        label: l(p.title),
         detail: t.categories[p.category],
         keywords: `${p.category} ${p.stack.join(' ')} ${l(p.summary)}`,
         run: () => navigate(`/projects/${p.slug}`, { viewTransition: true }),

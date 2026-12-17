@@ -27,6 +27,8 @@ export const profile = {
   ],
   location: 'Lomé, Togo',
   email: 'kkossigan93@gmail.com',
+  /** Numéro WhatsApp au format international, sans + ni espaces (lien wa.me) */
+  whatsapp: '22899990218',
   cvUrl: L('/cv.pdf', '/cv-en.pdf'),
   siteUrl: 'https://prodige-kossigan.netlify.app',
   socials: {
