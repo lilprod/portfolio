@@ -59,6 +59,11 @@ export const MailIcon = () => (
     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
   </Svg>
 )
+export const ChatIcon = () => (
+  <Svg>
+    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+  </Svg>
+)
 export const PinIcon = () => (
   <Svg>
     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />

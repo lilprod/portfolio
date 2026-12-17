@@ -11,7 +11,7 @@ export interface MediaItem {
 
 export interface Project {
   slug: string
-  title: string
+  title: Localized
   category: Category
   year: number
   summary: Localized

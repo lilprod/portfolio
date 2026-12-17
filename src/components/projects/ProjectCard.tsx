@@ -58,9 +58,9 @@ export function ProjectCard({ project, wide = false }: { project: Project; wide?
               to={`/projects/${project.slug}`}
               viewTransition
               className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-              aria-label={`${project.title}, ${t.projects.open}`}
+              aria-label={`${l(project.title)}, ${t.projects.open}`}
             >
-              {project.title}
+              {l(project.title)}
             </Link>
           </h3>
           <p className={`mt-3 text-muted ${wide ? 'max-w-[52ch] text-[1.0625rem]' : 'text-[0.9375rem]'}`}>{l(project.summary)}</p>
