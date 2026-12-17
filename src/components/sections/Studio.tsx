@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { useI18n } from '../../i18n'
 import { Button } from '../ui/Button'
@@ -6,7 +6,7 @@ import { Container } from '../ui/Container'
 
 /**
  * « Derrière l'écran » : une courte boucle vidéo, toujours de nuit, juste avant le contact.
- * Sans son, lue seulement quand elle est visible ; image fixe si l'utilisateur réduit les animations.
+ * Sans son, lue seulement quand elle est visible ; avec « réduire les animations », elle attend un clic sur lecture.
  */
 // Fondu sur les quatre bords : la vidéo se fond dans la nuit au lieu d'être posée dans un cadre
 const edgeFade = {
@@ -22,17 +22,23 @@ export function Studio() {
   const { t } = useI18n()
   const reduce = useReducedMotion()
   const video = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+  // Pause choisie par le visiteur : on ne relance plus automatiquement
+  const userPaused = useRef(false)
 
   useEffect(() => {
     const el = video.current
-    if (!el || reduce) return
+    if (!el) return
     // iOS n'accepte la lecture automatique que si la vidéo est muette dès le départ
     el.muted = true
     el.defaultMuted = true
     el.setAttribute('muted', '')
+    const sync = () => setPlaying(!el.paused)
+    el.addEventListener('play', sync)
+    el.addEventListener('pause', sync)
     let visible = false
     const play = () => {
-      if (visible && el.paused) void el.play().catch(() => undefined)
+      if (!reduce && visible && el.paused && !userPaused.current) void el.play().catch(() => undefined)
     }
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -51,8 +57,22 @@ export function Studio() {
       io.disconnect()
       events.forEach((e) => window.removeEventListener(e, play))
       el.removeEventListener('canplay', play)
+      el.removeEventListener('play', sync)
+      el.removeEventListener('pause', sync)
     }
   }, [reduce])
+
+  const toggle = () => {
+    const el = video.current
+    if (!el) return
+    if (el.paused) {
+      userPaused.current = false
+      void el.play().catch(() => undefined)
+    } else {
+      userPaused.current = true
+      el.pause()
+    }
+  }
 
   return (
     <section aria-labelledby="studio-title" className="night relative overflow-hidden bg-bg py-24 text-ink sm:py-28 lg:py-36">
@@ -74,29 +94,44 @@ export function Studio() {
         </div>
 
         <div className="lg:col-span-6 lg:justify-self-end">
-          <div
-            role="img"
-            aria-label={t.studio.alt}
-            className="relative mx-auto aspect-[540/720] w-full max-w-[26rem] overflow-hidden"
-            style={edgeFade}
-          >
-            {reduce ? (
-              <img src="/studio/poster.webp" alt="" className="size-full object-cover object-center" />
-            ) : (
+          <div className="relative mx-auto w-full max-w-[26rem]">
+            <div
+              role="img"
+              aria-label={t.studio.alt}
+              className="relative aspect-[540/720] w-full overflow-hidden"
+              style={edgeFade}
+            >
               <video
                 ref={video}
                 className="size-full object-cover object-center"
                 poster="/studio/poster.webp"
                 muted
-                autoPlay
+                autoPlay={!reduce}
                 loop
                 playsInline
-                preload="auto"
+                preload={reduce ? 'metadata' : 'auto'}
                 aria-hidden="true"
               >
                 <source src="/studio/studio.mp4" type="video/mp4" />
               </video>
-            )}
+            </div>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? t.studio.pause : t.studio.play}
+              className="absolute bottom-[12%] right-[12%] grid size-11 place-items-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md transition hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
+            >
+              {playing ? (
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="currentColor">
+                  <rect x="3.5" y="2.5" width="3" height="11" rx="1" />
+                  <rect x="9.5" y="2.5" width="3" height="11" rx="1" />
+                </svg>
+              ) : (
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="ml-0.5 size-4" fill="currentColor">
+                  <path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7Z" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
       </Container>

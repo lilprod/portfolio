@@ -85,6 +85,8 @@ export const fr = {
     body: 'Mes journées ressemblent souvent à ça : comprendre un métier, écrire le code, le tester, puis le voir tourner chez de vrais utilisateurs. Un projet en tête ?',
     cta: 'Parlons-en',
     alt: 'Prodige Kossigan à son poste de travail, de nuit, en train de coder',
+    play: 'Lire la vidéo',
+    pause: 'Mettre la vidéo en pause',
   },
   contact: {
     title: 'Contact',

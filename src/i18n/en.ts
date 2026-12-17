@@ -87,6 +87,8 @@ export const en: typeof fr = {
     body: 'Most of my days look like this: understand the business, write the code, test it, then watch it run for real users. Got a project in mind?',
     cta: 'Let’s talk',
     alt: 'Prodige Kossigan coding at a desk at night',
+    play: 'Play the video',
+    pause: 'Pause the video',
   },
   contact: {
     title: 'Contact',
