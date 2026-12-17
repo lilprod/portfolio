@@ -81,6 +81,15 @@ export const en: typeof fr = {
   },
   categories: { web: 'Web', erp: 'ERP', api: 'API', mobile: 'Mobile', ai: 'AI' },
   experience: { title: 'Experience', education: 'Education', main: 'career', branch: 'studies', head: 'current' },
+  studio: {
+    label: '// behind the screen',
+    title: 'Coffee, a keyboard, and code that holds up in production.',
+    body: 'Most of my days look like this: understand the business, write the code, test it, then watch it run for real users. Got a project in mind?',
+    cta: 'Let’s talk',
+    alt: 'Prodige Kossigan coding at a desk at night',
+    play: 'Play the video',
+    pause: 'Pause the video',
+  },
   contact: {
     title: 'Contact',
     intro: 'Have a project, a mission or a question? Write to me and I will get back to you as soon as I can.',

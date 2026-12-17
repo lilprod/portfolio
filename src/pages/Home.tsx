@@ -4,6 +4,7 @@ import { Contact } from '../components/sections/Contact'
 import { Experience } from '../components/sections/Experience'
 import { Hero } from '../components/sections/Hero'
 import { Projects } from '../components/sections/Projects'
+import { Studio } from '../components/sections/Studio'
 import { profile } from '../data/profile'
 import { useI18n } from '../i18n'
 
@@ -17,6 +18,7 @@ export function Home() {
       <About />
       <Projects />
       <Experience />
+      <Studio />
       <Contact />
     </>
   )
