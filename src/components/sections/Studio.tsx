@@ -26,15 +26,32 @@ export function Studio() {
   useEffect(() => {
     const el = video.current
     if (!el || reduce) return
+    // iOS n'accepte la lecture automatique que si la vidéo est muette dès le départ
+    el.muted = true
+    el.defaultMuted = true
+    el.setAttribute('muted', '')
+    let visible = false
+    const play = () => {
+      if (visible && el.paused) void el.play().catch(() => undefined)
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) void el.play().catch(() => undefined)
+        visible = Boolean(entry?.isIntersecting)
+        if (visible) play()
         else el.pause()
       },
       { threshold: 0.25 },
     )
     io.observe(el)
-    return () => io.disconnect()
+    // Mode économie d'énergie : la lecture automatique est bloquée jusqu'au premier geste de l'utilisateur
+    const events = ['touchstart', 'pointerdown', 'scroll'] as const
+    events.forEach((e) => window.addEventListener(e, play, { passive: true }))
+    el.addEventListener('canplay', play)
+    return () => {
+      io.disconnect()
+      events.forEach((e) => window.removeEventListener(e, play))
+      el.removeEventListener('canplay', play)
+    }
   }, [reduce])
 
   return (
@@ -71,9 +88,10 @@ export function Studio() {
                 className="size-full object-cover object-center"
                 poster="/studio/poster.webp"
                 muted
+                autoPlay
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 aria-hidden="true"
               >
                 <source src="/studio/studio.mp4" type="video/mp4" />
