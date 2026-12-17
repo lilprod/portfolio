@@ -79,6 +79,13 @@ export const fr = {
   },
   categories: { web: 'Web', erp: 'ERP', api: 'API', mobile: 'Mobile', ai: 'IA' },
   experience: { title: 'Parcours', education: 'Formation', main: 'carrière', branch: 'études', head: 'en cours' },
+  studio: {
+    label: '// derrière l’écran',
+    title: 'Un café, un clavier, et du code qui tient en production.',
+    body: 'Mes journées ressemblent souvent à ça : comprendre un métier, écrire le code, le tester, puis le voir tourner chez de vrais utilisateurs. Un projet en tête ?',
+    cta: 'Parlons-en',
+    alt: 'Prodige Kossigan à son poste de travail, de nuit, en train de coder',
+  },
   contact: {
     title: 'Contact',
     intro: 'Un projet, une mission ou une question ? Écrivez-moi et je vous répondrai dès que possible.',
