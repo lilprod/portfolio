@@ -1,8 +1,6 @@
 import type { Project } from '../types'
 import { L } from './l'
 
-const cover = (alt: string, altEn: string) => ({ src: '/projects/placeholder.svg', alt: L(alt, altEn) })
-
 export const projects: Project[] = [
   {
     slug: 'saas-gestion-hoteliere',
@@ -420,7 +418,13 @@ export const projects: Project[] = [
       'Connector built to replace manual payment entry with automatic, validated posting into Sage X3.',
     ),
     stack: ['Sage X3', 'L4G', '.NET', 'SOAP'],
-    cover: cover('Aperçu du connecteur de règlements', 'Payment connector preview'),
+    cover: {
+      src: '/projects/import-reglements-erp/01-journal-des-reglements.webp',
+      alt: L(
+        'Illustration (données fictives) : journal des règlements reçus et intégrés dans Sage X3, avec appel SOAP et rejets à traiter',
+        'Illustration (sample data): log of payments received and posted into Sage X3, with the SOAP call and rejections to review',
+      ),
+    },
     links: {},
     confidential: true,
   },
