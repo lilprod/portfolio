@@ -48,6 +48,55 @@ export const projects: Project[] = [
     links: { github: 'https://github.com/lilprod/hotel-management' },
   },
   {
+    slug: 'bible-audio',
+    title: L('Bible audio — écouter la Bible, même sans réseau', 'Bible audio — listen to the Bible, even offline'),
+    category: 'mobile',
+    year: 2026,
+    status: 'in-progress',
+    summary: L(
+      'Application web installable (PWA) pour écouter les 66 livres de la Bible en français, version Louis Segond 1910, en ligne ou téléchargés pour une écoute hors connexion.',
+      'Installable web app (PWA) to listen to all 66 books of the French Bible, Louis Segond 1910, streamed or downloaded for offline listening.',
+    ),
+    context: L(
+      'Beaucoup d’auditeurs ont un forfait limité ou un réseau instable. Il fallait une application gratuite, sans compte ni publicité, qui s’installe sans magasin d’applications et continue de lire en voyage ou sans forfait.',
+      'Many listeners have limited data plans or unreliable networks. The goal was a free app, with no account and no ads, installable without an app store and still playing while travelling or offline.',
+    ),
+    role: L(
+      'Conception et développement de bout en bout : application React + TypeScript découpée en modules indépendants (données, lecteur, hors ligne, écrans, installation), page de présentation, hébergement des 1 189 MP3 sur Cloudflare R2 et déploiement sur Vercel. Développé avec une orchestration d’agents de développement.',
+      'End-to-end design and development: React + TypeScript app split into independent modules (data, player, offline, screens, install), landing page, hosting of the 1,189 MP3 files on Cloudflare R2 and deployment on Vercel. Built with an AI-agent development workflow.',
+    ),
+    result: L(
+      'Application et page de présentation en ligne, section « Développé par Prodige KOSSIGAN » comprise. Restent avant l’ouverture au public : un nom de domaine pour les MP3 et la confirmation écrite de l’accord de WordProject pour la copie des enregistrements.',
+      'App and landing page are online, including a “Developed by Prodige KOSSIGAN” section. Before the public launch: a domain name for the MP3 storage and written confirmation of WordProject’s permission to copy the recordings.',
+    ),
+    highlights: [
+      L('Téléchargement par livre ou de toute la Bible (1,5 Go), MP3 stockés dans IndexedDB, contrôle de taille et reprise après coupure', 'Download per book or the whole Bible (1.5 GB), MP3s stored in IndexedDB, size check and resume after interruption'),
+      L('Lecteur : reprise à la seconde près, écran verrouillé, enchaînement des chapitres, vitesse, minuterie', 'Player: resume to the second, lock-screen playback, chapter chaining, speed, sleep timer'),
+      L('Plans d’écoute quotidiens, favoris, marque-pages avec note, recherche et statistiques d’écoute', 'Daily listening plans, favourites, bookmarks with notes, search and listening stats'),
+      L('Service worker limité à l’interface : une mise à jour ne touche ni aux MP3 ni à la position d’écoute', 'Service worker limited to the UI: an update never touches the MP3s or the listening position'),
+      L('Illustrations d’œuvres du Metropolitan Museum (domaine public), créditées dans l’application', 'Artwork from the Metropolitan Museum (public domain), credited in the app'),
+    ],
+    metrics: [
+      { value: '1 189', label: L('chapitres audio', 'audio chapters') },
+      { value: '268', label: L('tests (215 unitaires, 53 E2E)', 'tests (215 unit, 53 E2E)') },
+      { value: '66', label: L('livres, hors ligne', 'books, offline') },
+    ],
+    stack: ['React 19', 'TypeScript', 'Vite', 'PWA', 'IndexedDB', 'Vitest', 'Playwright', 'Cloudflare R2'],
+    cover: {
+      src: '/projects/bible-audio/01-presentation.webp',
+      alt: L(
+        'Page de présentation : « La Bible à écouter, même sans réseau », frise de tableaux et lecture de la Genèse',
+        'Landing page: “La Bible à écouter, même sans réseau”, a strip of paintings and Genesis ready to play',
+      ),
+    },
+    media: [
+      { type: 'image', src: '/projects/bible-audio/02-accueil.webp', alt: L('Accueil de l’application : reprise de Jean 4, livres récents et plan d’écoute', 'App home: resume John 4, recent books and listening plan') },
+      { type: 'image', src: '/projects/bible-audio/03-lecteur.webp', alt: L('Lecteur : Jean 4, avance et retour de 15 s, vitesse, minuterie, enchaînement', 'Player: John 4, 15 s skip, speed, sleep timer, chaining') },
+      { type: 'image', src: '/projects/bible-audio/04-telechargements.webp', alt: L('Téléchargements : livres gardés sur l’appareil et place utilisée', 'Downloads: books kept on the device and storage used') },
+    ],
+    links: { github: 'https://github.com/lilprod/bible', demo: 'https://bible-audio-jet.vercel.app/presentation/' },
+  },
+  {
     slug: 'streetwear-africain-ecommerce',
     title: L('Streetwear App — t-shirts personnalisés pagne', 'Streetwear App — custom wax-print T-shirts'),
     category: 'mobile',
